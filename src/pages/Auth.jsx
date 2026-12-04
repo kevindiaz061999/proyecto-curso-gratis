@@ -26,7 +26,7 @@ export default function Auth({ register = false }) {
   const [msg, setMsg] = useState({});
   const [busy, setBusy] = useState(false);
 
-  useEffect(() => setMode(register ? 'registro' : 'entrar'), [register]);
+  useEffect(() => { setMode(register ? 'registro' : 'entrar'); }, [register]);
   useEffect(() => { if (!loading && user) nav(next, { replace: true }); }, [user, loading]); // eslint-disable-line
 
   async function login(e) {

@@ -30,7 +30,7 @@ export default function Students() {
     return out.sort((a, b) => (key === 'promedio' || key === 'terminados' ? (+b[key] || 0) - (+a[key] || 0) : String(b[key] || '').localeCompare(String(a[key] || ''))));
   }, [rows, f]);
 
-  useEffect(() => setPage(0), [f]);
+  useEffect(() => { setPage(0); }, [f]);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
 
   function exportCSV() {

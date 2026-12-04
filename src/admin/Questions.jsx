@@ -31,7 +31,7 @@ export default function Questions() {
     return () => clearTimeout(t);
   }, [f, page, edit]);
 
-  useEffect(() => setPage(0), [f]);
+  useEffect(() => { setPage(0); }, [f]);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value, ...(k === 'career' ? { component: '' } : {}) });
 
   async function setStatus(q, status) {

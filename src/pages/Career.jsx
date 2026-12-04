@@ -18,8 +18,8 @@ export default function Career() {
         <h1>{c.name}</h1>
       </section>
       <div className="tabs" role="tablist">
-        <Link role="tab" className={tab === 'simulacros' ? 'on' : ''} to={`/carrera/${code}`}>Simulacros CACES 2027</Link>
-        <Link role="tab" className={tab === 'ferias' ? 'on' : ''} to={`/carrera/${code}/ferias`}>MEDUCATORS Ferias</Link>
+        <Link role="tab" className={tab === 'simulacros' ? 'on' : ''} to={`/carrera/${code}`}>🎯 Simulacros CACES 2027</Link>
+        <Link role="tab" className={tab === 'ferias' ? 'on' : ''} to={`/carrera/${code}/ferias`}>🏆 Ferias</Link>
       </div>
       {tab === 'ferias' ? <Ferias c={c} /> : <Simulacros c={c} />}
       <Promo />

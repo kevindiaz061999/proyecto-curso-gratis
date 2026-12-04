@@ -1,15 +1,18 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { supabase } from '../lib/supabase.js';
-import { useAuth } from '../lib/auth.jsx';
+import { useAuth, profileComplete } from '../lib/auth.jsx';
 import { careerOf, CACES_FECHAS, CACES_MES, waLink } from '../lib/config.js';
 import { monthsUntil } from '../lib/util.js';
 import { Footer, Promo, Proof } from '../components/Layout.jsx';
 
 export default function Career() {
   const { code, tab = 'simulacros' } = useParams();
+  const { profile } = useAuth();
   const c = careerOf(code);
   if (!c) return <Navigate to="/" replace />;
+  // Con cuenta lista, cada estudiante ve solo su carrera
+  if (profileComplete(profile)) return <Navigate to={tab === 'ferias' ? '/arena' : '/simulacros'} replace />;
   return (
     <div className="wrap stack">
       <Link className="back" to="/">← Todas las carreras</Link>
@@ -21,14 +24,14 @@ export default function Career() {
         <Link role="tab" className={tab === 'simulacros' ? 'on' : ''} to={`/carrera/${code}`}>🎯 Simulacros CACES 2027</Link>
         <Link role="tab" className={tab === 'ferias' ? 'on' : ''} to={`/carrera/${code}/ferias`}>🏆 Ferias</Link>
       </div>
-      {tab === 'ferias' ? <Ferias c={c} /> : <Simulacros c={c} />}
+      {tab === 'ferias' ? <Ferias c={c} /> : <SimList c={c} />}
       <Promo />
       <Footer />
     </div>
   );
 }
 
-function CacesDate() {
+export function CacesDate() {
   const { user, profile, reloadProfile } = useAuth();
   const [local, setLocal] = useState(() => localStorage.getItem('meducators:caces') || '');
   const value = profile?.caces_fecha || local;
@@ -53,7 +56,7 @@ function CacesDate() {
   );
 }
 
-function Simulacros({ c }) {
+export function SimList({ c, showDate = true }) {
   const { user } = useAuth();
   const [sims, setSims] = useState(null);
   const [att, setAtt] = useState([]);
@@ -81,7 +84,7 @@ function Simulacros({ c }) {
     return m;
   }, [att]);
 
-  if (!sims) return <><CacesDate /><p className="loading">Cargando simulacros…</p></>;
+  if (!sims) return <>{showDate && <CacesDate />}<p className="loading"><span className="spinner" />Cargando simulacros…</p></>;
   const gen = sims.filter((s) => s.kind === 'general');
   const mini = sims.filter((s) => s.kind === 'mini');
   const groups = {};
@@ -89,7 +92,7 @@ function Simulacros({ c }) {
 
   return (
     <>
-      <CacesDate />
+      {showDate && <CacesDate />}
       {err && <p className="err">{err}</p>}
       {!user && (
         <div className="share stack" style={{ gap: 8 }}>
@@ -137,7 +140,7 @@ function Simulacros({ c }) {
           </>}
         </>
       )}
-      <Proof />
+      {!user && <Proof />}
     </>
   );
 }

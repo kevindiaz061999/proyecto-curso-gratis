@@ -6,14 +6,18 @@ import ProfileFields, { EMPTY, validateProfile, cleanProfile } from '../componen
 import { Loading, Footer } from '../components/Layout.jsx';
 import { careerOf } from '../lib/config.js';
 import { fmtDateTime } from '../lib/util.js';
+import { useStats, levelOf, LEVELS } from '../lib/game.js';
+import { Badges } from './Arena.jsx';
 
 export default function Profile() {
-  const { user, profile, loading, reloadProfile } = useAuth();
+  const { user, profile, loading, reloadProfile, signOut } = useAuth();
   const [sp] = useSearchParams();
   const nav = useNavigate();
   const [v, setV] = useState(null);
   const [msg, setMsg] = useState({});
   const [hist, setHist] = useState(null);
+  const ready = profile?.nombres && profile?.whatsapp && profile?.carrera;
+  const { stats } = useStats(Boolean(user && ready));
 
   useEffect(() => { if (profile) setV({ ...EMPTY, ...Object.fromEntries(Object.entries(profile).map(([k, x]) => [k, x ?? ''])) }); }, [profile]);
   useEffect(() => {
@@ -50,8 +54,10 @@ export default function Profile() {
         {msg.ok && <p className="okmsg" role="status">{msg.ok}</p>}
         <button className="btn" style={{ justifySelf: 'start' }}>Guardar</button>
       </form>
+      {stats && !sp.get('completar') && <LevelCard stats={stats} />}
+      {stats && !sp.get('completar') && <section id="logros" className="card stack" style={{ gap: 12 }}><h2 className="h2">Logros</h2><Badges stats={stats} /></section>}
       <h2 className="h2">Mis resultados</h2>
-      {!hist ? <p className="muted">Cargando…</p> : !hist.length ? <p className="muted">Aún no terminas ningún simulacro. <Link to={profile?.carrera ? `/carrera/${profile.carrera}` : '/'}>Empieza uno</Link>.</p> : (
+      {!hist ? <p className="muted">Cargando…</p> : !hist.length ? <p className="muted">Aún no terminas ningún simulacro. <Link to="/simulacros">Empieza uno</Link>.</p> : (
         <div className="list">
           {hist.map((a) => (
             <Link key={a.id} className="item" to={`/resultado/${a.id}`}>
@@ -62,7 +68,22 @@ export default function Profile() {
           ))}
         </div>
       )}
+      <button className="btn ghost sm" style={{ justifySelf: 'start' }} onClick={async () => { await signOut(); nav('/'); }}>Cerrar sesión</button>
       <Footer />
     </div>
+  );
+}
+
+function LevelCard({ stats }) {
+  const lv = levelOf(stats.xp);
+  return (
+    <section className="card stack" style={{ gap: 12 }}>
+      <div className="row between"><h2 className="h2">{lv.icon} Nivel {lv.n} · {lv.name}</h2><b>{stats.xp} XP</b></div>
+      <div className="xpbar light"><i style={{ width: Math.round(lv.pct * 100) + '%' }} /></div>
+      <div className="levels">
+        {LEVELS.map((l, i) => <span key={l.name} className={i < lv.n ? 'ok' : ''} title={`${l.xp} XP`}>{l.icon}<small>{l.name}</small></span>)}
+      </div>
+      <p className="small muted">Ganas XP con cada simulacro (hasta 300), la pregunta del día (15), los juegos (hasta 200) y las Ferias (hasta 400 si quedas 1.º). Racha más larga: 🔥 {stats.best_streak} días.</p>
+    </section>
   );
 }

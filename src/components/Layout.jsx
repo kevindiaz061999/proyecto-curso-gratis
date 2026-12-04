@@ -1,27 +1,54 @@
-import { Link, useNavigate } from 'react-router-dom';
-import { useAuth } from '../lib/auth.jsx';
-import { SITE, WA, waLink } from '../lib/config.js';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useAuth, profileComplete } from '../lib/auth.jsx';
+import { SITE, WA, waLink, careerOf } from '../lib/config.js';
+import { levelOf, useStats } from '../lib/game.js';
 
 export function TopBar() {
   const { user, profile, isStaff, signOut } = useAuth();
   const nav = useNavigate();
+  const ready = profileComplete(profile);
+  const { stats } = useStats(Boolean(user && ready));
+  const lv = stats ? levelOf(stats.xp) : null;
   return (
     <header className="top">
       <div className="in">
         <Link to="/" className="logo" aria-label="Inicio MEDUCATORS"><img src="/logo.png" alt="MEDUCATORS" /></Link>
+        {ready && <span className="career-chip">{careerOf(profile.carrera)?.icon} {careerOf(profile.carrera)?.name}</span>}
         <nav>
-          {isStaff && <Link to="/admin">Panel</Link>}
+          {isStaff && <Link to="/admin" className="navlink">Panel</Link>}
+          {lv && (
+            <Link to="/perfil" className="xpchip" title={`${stats.xp} XP · ${lv.name}`}>
+              <span>{lv.icon}</span><b>{stats.xp}</b><small>XP</small>
+              {stats.streak > 0 && <span className="streak">🔥{stats.streak}</span>}
+            </Link>
+          )}
           {user ? (
-            <>
-              <Link to="/perfil">{profile?.nombres ? profile.nombres.split(' ')[0] : 'Mi cuenta'}</Link>
-              <button className="btn ghost sm" onClick={async () => { await signOut(); nav('/'); }}>Salir</button>
-            </>
+            !ready && <button className="btn ghost sm" onClick={async () => { await signOut(); nav('/'); }}>Salir</button>
           ) : (
             <Link className="btn sm" to="/entrar">Entrar</Link>
           )}
         </nav>
       </div>
     </header>
+  );
+}
+
+export function BottomNav() {
+  const items = [
+    ['/', '🏠', 'Inicio'],
+    ['/simulacros', '📝', 'Simulacros'],
+    ['/arena', '🎮', 'Arena'],
+    ['/ranking', '🏆', 'Ranking'],
+    ['/perfil', '👤', 'Perfil']
+  ];
+  return (
+    <nav className="bottomnav" aria-label="Navegación principal">
+      {items.map(([to, ic, label]) => (
+        <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => (isActive ? 'on' : '')}>
+          <span aria-hidden="true">{ic}</span>{label}
+        </NavLink>
+      ))}
+    </nav>
   );
 }
 
@@ -34,7 +61,16 @@ export function Footer() {
   );
 }
 
-export function Promo() {
+export function Promo({ compact = false }) {
+  const wa = waLink('Hola MEDUCATORS 👋 Vengo de la app de simulacros gratuitos y quiero información del curso CACES Premium.');
+  if (compact) {
+    return (
+      <a className="promo-mini" href={wa} target="_blank" rel="noopener">
+        <span className="ic">🚀</span>
+        <span><b>Curso CACES Premium</b><small>Clases en vivo, simuladores ilimitados y flashcards. Escríbenos →</small></span>
+      </a>
+    );
+  }
   return (
     <section className="promo">
       <div className="promo-in">
@@ -48,7 +84,7 @@ export function Promo() {
           <li><b>Tips MEDUCATORS</b> para recordar lo que más se pregunta</li>
         </ul>
         <div className="row">
-          <a className="btn gold" target="_blank" rel="noopener" href={waLink('Hola MEDUCATORS 👋 Vengo de la app de simulacros gratuitos y quiero información del curso CACES Premium.')}>Quiero información por WhatsApp</a>
+          <a className="btn gold" target="_blank" rel="noopener" href={wa}>Quiero información por WhatsApp</a>
           <a className="btn light" target="_blank" rel="noopener" href={SITE}>Ver meducators.pro</a>
         </div>
       </div>
@@ -66,13 +102,23 @@ export function Proof() {
 }
 
 export function Loading({ text = 'Cargando…' }) {
-  return <div className="wrap"><p className="loading">{text}</p></div>;
+  return <div className="wrap"><p className="loading"><span className="spinner" aria-hidden="true" />{text}</p></div>;
 }
 
 export function Modal({ children, onClose }) {
   return (
     <div className="modal" onClick={(e) => e.target === e.currentTarget && onClose?.()}>
       <div className="box" role="dialog" aria-modal="true">{children}</div>
+    </div>
+  );
+}
+
+export function PageHead({ eyebrow, title, children }) {
+  return (
+    <div className="pagehead">
+      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+      <h1 className="title">{title}</h1>
+      {children}
     </div>
   );
 }

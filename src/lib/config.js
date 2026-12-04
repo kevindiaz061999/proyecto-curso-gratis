@@ -5,11 +5,11 @@ export const waLink = (text) => 'https://wa.me/593967054126?text=' + encodeURICo
 export const shareLink = (text) => 'https://wa.me/?text=' + encodeURIComponent(text);
 
 export const CAREERS = [
-  { code: 'med', name: 'Medicina', color: '#1d7a52', icon: '🩺' },
-  { code: 'enf', name: 'Enfermería', color: '#6b3fa8', icon: '💉' },
-  { code: 'odo', name: 'Odontología', color: '#c2551f', icon: '🦷' },
-  { code: 'psi', name: 'Psicología', color: '#0f7c8c', icon: '🧠' },
-  { code: 'psc', name: 'Psicología Clínica', color: '#b0306a', icon: '💬' }
+  { code: 'med', name: 'Medicina', color: '#1d7a52', color2: '#0e4a31', icon: '🩺', tag: 'Medicina Interna, Pediatría, Gíneco-Obstetricia, Cirugía y más' },
+  { code: 'enf', name: 'Enfermería', color: '#6b3fa8', color2: '#3f2170', icon: '💉', tag: 'Fundamentos, cuidado del adulto, materno-infantil y comunitario' },
+  { code: 'odo', name: 'Odontología', color: '#c2551f', color2: '#7a300c', icon: '🦷', tag: 'Operatoria, endodoncia, periodoncia, cirugía y más' },
+  { code: 'psi', name: 'Psicología', color: '#0f7c8c', color2: '#074b55', icon: '🧠', tag: 'Evaluación, psicopatología, intervención y psicología social' },
+  { code: 'psc', name: 'Psicología Clínica', color: '#b0306a', color2: '#6b1840', icon: '💬', tag: 'Psicodiagnóstico, psicoterapia, salud mental comunitaria' }
 ];
 export const careerOf = (code) => CAREERS.find((c) => c.code === code);
 

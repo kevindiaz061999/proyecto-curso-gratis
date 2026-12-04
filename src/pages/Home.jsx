@@ -5,6 +5,7 @@ import { useStats, levelOf, BADGES } from '../lib/game.js';
 import { monthsUntil } from '../lib/util.js';
 import { Footer, Promo, Proof, Loading } from '../components/Layout.jsx';
 import DailyCard from '../components/DailyCard.jsx';
+import InstallApp from '../components/InstallApp.jsx';
 
 export default function Home() {
   const { user, profile, loading } = useAuth();
@@ -45,7 +46,7 @@ function Landing() {
 
       <Proof />
       <Promo />
-      <p className="small muted center">📲 Instálala como app: en el celular abre el menú del navegador y elige <b>“Agregar a pantalla de inicio”</b>.</p>
+      <InstallApp always />
       <Footer />
     </div>
   );
@@ -85,6 +86,8 @@ function Dashboard() {
           <div><b>{stats?.rank_week ? '#' + stats.rank_week : '—'}</b><span>ranking semana</span></div>
         </div>
       </section>
+
+      <InstallApp />
 
       {!profile.caces_fecha || profile.caces_fecha === 'Aún no sé' ? (
         <Link className="hint" to="/simulacros">🗓️ <span><b>¿Rindes el CACES en mayo u octubre 2027?</b> Elígelo y te armamos la cuenta regresiva.</span></Link>

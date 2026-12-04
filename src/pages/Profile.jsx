@@ -8,6 +8,7 @@ import { careerOf } from '../lib/config.js';
 import { fmtDateTime } from '../lib/util.js';
 import { useStats, levelOf, LEVELS } from '../lib/game.js';
 import { Badges } from './Arena.jsx';
+import InstallApp from '../components/InstallApp.jsx';
 
 export default function Profile() {
   const { user, profile, loading, reloadProfile, signOut } = useAuth();
@@ -68,6 +69,7 @@ export default function Profile() {
           ))}
         </div>
       )}
+      <InstallApp always />
       <button className="btn ghost sm" style={{ justifySelf: 'start' }} onClick={async () => { await signOut(); nav('/'); }}>Cerrar sesión</button>
       <Footer />
     </div>

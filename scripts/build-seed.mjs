@@ -30,5 +30,14 @@ for (const career of ['med', 'enf', 'odo']) {
     push(`insert into public.simulacros (slug, career, kind, name, component, time_seconds, question_ids, sort) values (${q(`${career}-mini-${i + 1}`)}, ${q(career)}, 'mini', ${q(s.name)}, ${q(s.comp)}, ${s.time}, ${arr(s.ids)}, ${i + 1}) on conflict (slug) do nothing;`);
   });
 }
+// Psicología y Psicología Clínica: borradores redactados con IA, pendientes de revisión docente
+const { PSI, PSC } = await import('../data-src/psicologia-ia.mjs');
+for (const [career, list] of [['psi', PSI], ['psc', PSC]]) {
+  list.forEach(([comp, stem, opts, k, just, tip], i) => {
+    const id = `${career.toUpperCase()}-${String(i + 1).padStart(4, '0')}`;
+    const fb = `<p><b>✅ Justificación:</b> ${just}</p><p><b>💡 Tip MEDUCATORS:</b> ${tip}</p><p><small><b>Fuente:</b> MEDUCATORS · borrador IA, pendiente de revisión docente</small></p>`;
+    push(`insert into public.questions (id, career, component, stem, options, answer, feedback, status, source) values (${q(id)}, ${q(career)}, ${q(comp)}, ${q(`<p>${stem}</p>`)}, ${q(JSON.stringify(opts))}::jsonb, ${k}, ${q(fb)}, 'draft', 'ia-borrador') on conflict (id) do nothing;`);
+  });
+}
 flush();
 console.log(`${n} archivos en ${OUT}`);

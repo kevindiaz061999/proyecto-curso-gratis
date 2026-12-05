@@ -17,12 +17,16 @@ const authError = (m = '') => {
 export default function Auth({ register = false }) {
   const [sp] = useSearchParams();
   const next = sp.get('next') || '/';
+  // ¿Viene de escanear el QR de un concurso? Prellenamos su carrera
+  const nextQ = new URLSearchParams(next.split('?')[1] || '');
+  const fromContest = next.startsWith('/jugar');
+  const fromStand = fromContest || sp.get('ref') === 'stand';
   const nav = useNavigate();
   const { user, loading } = useAuth();
   const [mode, setMode] = useState(register ? 'registro' : 'entrar');
   const [email, setEmail] = useState('');
   const [pass, setPass] = useState('');
-  const [v, setV] = useState(() => ({ ...EMPTY, caces_fecha: localStorage.getItem('meducators:caces') || 'Mayo 2027' }));
+  const [v, setV] = useState(() => ({ ...EMPTY, carrera: nextQ.get('c') || '', caces_fecha: localStorage.getItem('meducators:caces') || 'Mayo 2027' }));
   const [msg, setMsg] = useState({});
   const [busy, setBusy] = useState(false);
 
@@ -64,6 +68,11 @@ export default function Auth({ register = false }) {
 
   return (
     <div className="wrap stack">
+      {fromStand && (
+        <div className="notice"><span className="dot ok" /><span>{fromContest
+          ? <><b>¡Bienvenido a la MEDUCATORS Feria!</b> {mode === 'registro' ? 'Crea tu cuenta gratis y entrarás directo al concurso.' : 'Entra con tu cuenta y pasarás directo al concurso.'}</>
+          : <><b>¡Bienvenido a MEDUCATORS!</b> Crea tu cuenta gratis y empieza a practicar.</>}</span></div>
+      )}
       <div>
         <p className="eyebrow">Gratis · Simulacros CACES 2027</p>
         <h1 className="title">{mode === 'registro' ? 'Crea tu cuenta MEDUCATORS' : 'Entra a tu cuenta'}</h1>

@@ -584,3 +584,33 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .game { padding: 16px; }
 .game .small { font-size: .8rem; line-height: 1.4; }
 .join .btn:disabled { opacity: 1; background: var(--line-2); color: var(--muted); }
+
+/* Cartel imprimible A4 */
+.notice .dot.ok { background: var(--ok); animation: none; }
+.poster-page { background: var(--surface-2); min-height: 100vh; padding: 16px; display: grid; justify-items: center; gap: 16px; }
+.poster-tools { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: center; max-width: 210mm; width: 100%; }
+.poster-tools .small { flex: 1; min-width: 200px; }
+.poster { width: 210mm; max-width: 100%; aspect-ratio: 210 / 297; background: #fff; color: #0b2a4a; box-shadow: var(--shadow-lg); display: grid; grid-template-rows: auto auto 1fr auto auto auto; justify-items: center; text-align: center; padding: 12mm 14mm 10mm; gap: 6mm; position: relative; overflow: hidden; border-top: 6mm solid #0b2a4a; }
+.poster::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3mm; background: #b8892f; }
+.po-head { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+.po-head img { height: 18mm; width: auto; }
+.po-head span { font-family: var(--display); font-weight: 700; font-size: 12pt; letter-spacing: .12em; text-transform: uppercase; color: #b8892f; }
+.po-title { display: grid; gap: 2mm; }
+.po-eyebrow { font-family: var(--display); font-weight: 700; font-size: 13pt; letter-spacing: .1em; text-transform: uppercase; color: #b8892f; }
+.po-title h1 { font-size: 34pt; font-weight: 800; line-height: 1.05; color: #0b2a4a; letter-spacing: -.02em; }
+.po-sub { font-size: 13pt; color: #4a5a70; }
+.po-qr { display: grid; place-items: center; min-height: 0; }
+.po-qr img { height: 100%; max-height: 105mm; width: auto; aspect-ratio: 1; border: 2mm solid #0b2a4a; border-radius: 6mm; padding: 4mm; background: #fff; }
+.po-code { display: grid; gap: 1mm; font-size: 12pt; color: #4a5a70; }
+.po-code strong { font-family: var(--display); font-weight: 800; font-size: 40pt; letter-spacing: .2em; color: #0b2a4a; line-height: 1; }
+.po-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; width: 100%; text-align: left; }
+.po-steps li { display: grid; grid-template-columns: 9mm 1fr; gap: 3mm; align-items: start; background: #f4f6f9; border-radius: 4mm; padding: 4mm; font-size: 11pt; line-height: 1.3; }
+.po-steps b { width: 9mm; height: 9mm; border-radius: 50%; background: #0b2a4a; color: #fff; display: grid; place-items: center; font-family: var(--display); font-size: 12pt; }
+.po-foot { display: flex; justify-content: space-between; width: 100%; font-size: 11pt; font-weight: 600; color: #4a5a70; }
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  html, body { background: #fff !important; padding: 0 !important; }
+  .no-print { display: none !important; }
+  .poster-page { padding: 0; background: #fff; display: block; min-height: 0; }
+  .poster { width: 210mm; height: 297mm; max-width: none; box-shadow: none; aspect-ratio: auto; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

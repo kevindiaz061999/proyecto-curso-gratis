@@ -18,6 +18,7 @@ import Daily from './pages/Daily.jsx';
 import Ranking from './pages/Ranking.jsx';
 import Play from './pages/Play.jsx';
 import Host from './pages/Host.jsx';
+import Poster from './pages/Poster.jsx';
 import Admin from './admin/Admin.jsx';
 
 // Exige sesión y perfil completo; si no, manda a entrar o a completar datos
@@ -26,7 +27,7 @@ export function RequireUser({ children }) {
   const loc = useLocation();
   if (loading) return <Loading />;
   const next = encodeURIComponent(loc.pathname + loc.search);
-  if (!user) return <Navigate to={`/entrar?next=${next}`} replace />;
+  if (!user) return <Navigate to={`/${loc.pathname.startsWith('/jugar') ? 'registro' : 'entrar'}?next=${next}`} replace />;
   if (!profileComplete(profile)) return <Navigate to={`/perfil?completar=1&next=${next}`} replace />;
   return children;
 }
@@ -58,7 +59,7 @@ function Theme() {
   return null;
 }
 
-const FULLSCREEN = ['/simulacro/', '/feria/', '/arena/relampago', '/arena/supervivencia', '/jugar/'];
+const FULLSCREEN = ['/simulacro/', '/feria/', '/cartel/', '/arena/relampago', '/arena/supervivencia', '/jugar/'];
 
 export default function App() {
   const loc = useLocation();
@@ -92,6 +93,7 @@ export default function App() {
         <Route path="/jugar" element={<RequireUser><Play /></RequireUser>} />
         <Route path="/jugar/:id" element={<RequireUser><Play /></RequireUser>} />
         <Route path="/feria/:id" element={<RequireStaff><Host /></RequireStaff>} />
+        <Route path="/cartel/:id" element={<RequireStaff><Poster /></RequireStaff>} />
         <Route path="/admin/*" element={<RequireStaff><Admin /></RequireStaff>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

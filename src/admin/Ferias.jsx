@@ -31,8 +31,11 @@ export default function Ferias() {
   return (
     <>
       <div className="row between">
-        <p className="muted small" style={{ maxWidth: 640 }}>Crea un concurso, ábrelo en el proyector y los estudiantes entran con el código o el QR desde la app. Al terminar, el podio recibe XP extra y puedes exportar los participantes.</p>
-        <button className="btn sm" onClick={() => setCreating(true)}>+ Crear concurso</button>
+        <p className="muted small" style={{ maxWidth: 640 }}>Programa tus concursos antes de la feria e <b>imprime su QR</b> para el stand: el estudiante escanea, crea su cuenta y queda inscrito. El día del evento ábrelo en el proyector. Al terminar, el podio recibe XP extra y puedes exportar los participantes.</p>
+        <div className="row">
+          <a className="btn ghost sm" href="/cartel/registro" target="_blank" rel="noopener">Cartel QR del stand (registro)</a>
+          <button className="btn sm" onClick={() => setCreating(true)}>+ Crear concurso</button>
+        </div>
       </div>
       {!rows ? <p className="loading">Cargando…</p> : !rows.length ? <p className="muted">Aún no hay concursos.</p> : (
         <div className="tbl-wrap">
@@ -52,6 +55,7 @@ export default function Ferias() {
                     <td>{fmtDateTime(c.created_at)}</td>
                     <td className="row" style={{ gap: 8, flexWrap: 'nowrap' }}>
                       {c.state !== 'finished' && <a className="btn sm gold" href={`/feria/${c.id}`} target="_blank" rel="noopener">Proyectar</a>}
+                      {c.state !== 'finished' && <a className="linkbtn" href={`/cartel/${c.id}`} target="_blank" rel="noopener">Imprimir QR</a>}
                       <button className="linkbtn" onClick={() => setResults(c)}>Resultados</button>
                       <button className="linkbtn" style={{ color: 'var(--bad)' }} onClick={() => remove(c)}>Eliminar</button>
                     </td>

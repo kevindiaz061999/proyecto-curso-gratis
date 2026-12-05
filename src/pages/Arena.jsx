@@ -5,6 +5,7 @@ import { useAuth } from '../lib/auth.jsx';
 import { careerOf, waLink } from '../lib/config.js';
 import { useStats, BADGES } from '../lib/game.js';
 import { fmtDate } from '../lib/util.js';
+import Icon from '../components/Icon.jsx';
 
 export default function Arena() {
   const { user, profile } = useAuth();
@@ -22,61 +23,50 @@ export default function Arena() {
   const live = mine?.find((m) => m.contests && m.contests.state !== 'finished');
 
   return (
-    <div className="wrap stack">
-      <section className="band feria-band">
-        <p className="eyebrow">{c.icon} {c.name}</p>
+    <div className="wrap stack-lg">
+      <header className="phead">
+        <p className="eyebrow">{c.name}</p>
         <h1>MEDUCATORS Ferias</h1>
-        <p>Juega, compite con tu universidad y gana premios y becas. Cada juego te da XP para subir de nivel.</p>
-      </section>
+        <p className="muted">Juega, compite con tu universidad y gana premios y becas. Cada juego suma XP para subir de nivel.</p>
+      </header>
 
       <form className="join" onSubmit={(e) => { e.preventDefault(); if (code.trim()) nav('/jugar?code=' + code.trim().toUpperCase()); }}>
-        <div>
-          <b>🎪 ¿Estás en una Feria?</b>
-          <span className="small">Escribe el código que aparece en la pantalla gigante.</span>
+        <div className="join-h">
+          <span className="tile"><Icon name="qr" /></span>
+          <div><b>¿Estás en una Feria?</b><span className="small muted">Escribe el código que aparece en la pantalla.</span></div>
         </div>
         <div className="join-in">
           <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6))} placeholder="CÓDIGO" aria-label="Código del concurso" inputMode="text" autoCapitalize="characters" />
           <button className="btn gold" disabled={code.length < 4}>Entrar</button>
         </div>
       </form>
-      {live && <Link className="hint" to={`/jugar/${live.contests.id}`}>🔴 <span><b>Tienes un concurso en curso:</b> {live.contests.title}. Toca para volver.</span></Link>}
+      {live && <Link className="notice live" to={`/jugar/${live.contests.id}`}><span className="dot" /><span><b>Tienes un concurso en curso:</b> {live.contests.title}. Toca para volver.</span><Icon name="chevron" size={16} /></Link>}
 
       <h2 className="h2">Juegos</h2>
       <div className="games">
-        <Link to="/arena/diaria" className="game daily-g">
-          <span className="gi">📅</span>
-          <b>Pregunta del día</b>
-          <span>La misma para toda tu carrera. Una oportunidad.</span>
-          <span className="gtag">{stats?.played_today ? '✓ Hoy ya jugaste' : '+15 XP'}</span>
-        </Link>
-        <Link to="/arena/relampago" className="game flash-g">
-          <span className="gi">⚡</span>
-          <b>Reto Relámpago</b>
-          <span>10 preguntas contra reloj. Velocidad y rachas.</span>
-          <span className="gtag">{stats?.best_relampago_score ? `Récord ${stats.best_relampago_score} pts` : 'Hasta 200 XP'}</span>
-        </Link>
-        <Link to="/arena/supervivencia" className="game surv-g">
-          <span className="gi">💀</span>
-          <b>Muerte Súbita</b>
-          <span>Una sola vida. ¿Cuántas seguidas aguantas?</span>
-          <span className="gtag">{stats?.best_survival ? `Récord ${stats.best_survival} seguidas` : 'Hasta 200 XP'}</span>
-        </Link>
-        <Link to="/ranking" className="game rank-g">
-          <span className="gi">🏆</span>
-          <b>Ranking y Copa</b>
-          <span>Top de {c.name} y la Copa de Universidades.</span>
-          <span className="gtag">{stats?.rank_week ? `Vas #${stats.rank_week} esta semana` : 'Juega y entra'}</span>
-        </Link>
+        {[
+          ['/arena/diaria', 'calendar', 'Pregunta del día', 'La misma para toda tu carrera. Una oportunidad.', stats?.played_today ? 'Hoy ya jugaste' : '+15 XP', '#c9952b'],
+          ['/arena/relampago', 'zap', 'Reto Relámpago', '10 preguntas contra reloj. Velocidad y rachas.', stats?.best_relampago_score ? `Récord ${stats.best_relampago_score} pts` : 'Hasta 200 XP', '#1c6fd1'],
+          ['/arena/supervivencia', 'heart', 'Muerte Súbita', 'Una sola vida. ¿Cuántas seguidas aguantas?', stats?.best_survival ? `Récord ${stats.best_survival} seguidas` : 'Hasta 200 XP', '#c2413b'],
+          ['/ranking', 'trophy', 'Ranking y Copa', `Top de ${c.name} y Copa de Universidades.`, stats?.rank_week ? `Vas #${stats.rank_week} esta semana` : 'Juega y entra', '#1d7a52']
+        ].map(([to, ic, t, d, tag, col]) => (
+          <Link key={to} to={to} className="game" style={{ '--gc': col }}>
+            <span className="tile"><Icon name={ic} /></span>
+            <b>{t}</b>
+            <span className="small muted">{d}</span>
+            <span className="gtag">{tag}</span>
+          </Link>
+        ))}
       </div>
 
       <h2 className="h2">En las Ferias presenciales</h2>
-      <div className="feria-grid">
+      <div className="rowlist">
         {[
-          ['🏆', 'Concursos en vivo', 'Trivias tipo CACES en pantalla gigante. Respondes desde tu celular y los 3 primeros suben al podio.'],
-          ['⏱️', 'Mini simulacros de concurso', 'Rondas cortas por componente contra reloj, con ranking en tiempo real.'],
-          ['🎓', 'Sorteo de becas', 'Becas para el curso CACES Premium entre todos los participantes de la feria.'],
-          ['🎁', 'Premios y merch', 'Ropa y accesorios de la Tienda MEDUCATORS para los ganadores.']
-        ].map(([ic, t, d]) => <div className="feria" key={t}><span className="ic" aria-hidden="true">{ic}</span><h3>{t}</h3><p className="muted small">{d}</p></div>)}
+          ['trophy', 'Concursos en vivo', 'Trivias tipo CACES en pantalla gigante. Respondes desde tu celular y los 3 primeros suben al podio.'],
+          ['timer', 'Mini simulacros de concurso', 'Rondas cortas por componente contra reloj, con ranking en tiempo real.'],
+          ['ticket', 'Sorteo de becas', 'Becas para el curso CACES Premium entre todos los participantes de la feria.'],
+          ['gift', 'Premios y merch', 'Ropa y accesorios de la Tienda MEDUCATORS para los ganadores.']
+        ].map(([ic, t, d]) => <div key={t}><span className="tile sm"><Icon name={ic} size={20} /></span><span><b>{t}</b><small>{d}</small></span></div>)}
       </div>
 
       {mine?.length > 0 && <>
@@ -92,10 +82,11 @@ export default function Arena() {
         </div>
       </>}
 
-      <section className="card stack" style={{ gap: 12 }}>
-        <h2 className="h2">Logros</h2>
-        <Badges stats={stats} />
-      </section>
+      <Link to="/perfil#logros" className="promo-mini">
+        <span className="ic"><Icon name="award" size={22} /></span>
+        <span><b>Mis logros</b><small>{stats ? BADGES.filter((b) => b.ok(stats)).length : 0} de {BADGES.length} desbloqueados</small></span>
+        <Icon name="chevron" size={18} />
+      </Link>
 
       <div className="share stack" style={{ gap: 8 }}>
         <b>¿Quieres una MEDUCATORS Feria en tu universidad?</b>

@@ -2,6 +2,7 @@ import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth, profileComplete } from '../lib/auth.jsx';
 import { SITE, WA, waLink, careerOf } from '../lib/config.js';
 import { levelOf, useStats } from '../lib/game.js';
+import Icon, { CareerIcon } from './Icon.jsx';
 
 export function TopBar() {
   const { user, profile, isStaff, signOut } = useAuth();
@@ -13,13 +14,13 @@ export function TopBar() {
     <header className="top">
       <div className="in">
         <Link to="/" className="logo" aria-label="Inicio MEDUCATORS"><img src="/logo.png" alt="MEDUCATORS" /></Link>
-        {ready && <span className="career-chip">{careerOf(profile.carrera)?.icon} {careerOf(profile.carrera)?.name}</span>}
+        {ready && <span className="career-chip"><CareerIcon code={profile.carrera} size={15} />{careerOf(profile.carrera)?.name}</span>}
         <nav>
           {isStaff && <Link to="/admin" className="navlink">Panel</Link>}
           {lv && (
             <Link to="/perfil" className="xpchip" title={`${stats.xp} XP · ${lv.name}`}>
-              <span>{lv.icon}</span><b>{stats.xp}</b><small>XP</small>
-              {stats.streak > 0 && <span className="streak">🔥{stats.streak}</span>}
+              <span className="lvn">{lv.n}</span><b>{stats.xp}</b><small>XP</small>
+              {stats.streak > 0 && <span className="streak"><Icon name="flame" size={15} />{stats.streak}</span>}
             </Link>
           )}
           {user ? (
@@ -35,17 +36,17 @@ export function TopBar() {
 
 export function BottomNav() {
   const items = [
-    ['/', '🏠', 'Inicio'],
-    ['/simulacros', '📝', 'Simulacros'],
-    ['/arena', '🎮', 'Arena'],
-    ['/ranking', '🏆', 'Ranking'],
-    ['/perfil', '👤', 'Perfil']
+    ['/', 'home', 'Inicio'],
+    ['/simulacros', 'clipboard', 'Simulacros'],
+    ['/arena', 'target', 'Ferias'],
+    ['/ranking', 'trophy', 'Ranking'],
+    ['/perfil', 'user', 'Perfil']
   ];
   return (
     <nav className="bottomnav" aria-label="Navegación principal">
       {items.map(([to, ic, label]) => (
         <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => (isActive ? 'on' : '')}>
-          <span aria-hidden="true">{ic}</span>{label}
+          <Icon name={ic} size={23} />{label}
         </NavLink>
       ))}
     </nav>
@@ -66,15 +67,16 @@ export function Promo({ compact = false }) {
   if (compact) {
     return (
       <a className="promo-mini" href={wa} target="_blank" rel="noopener">
-        <span className="ic">🚀</span>
-        <span><b>Curso CACES Premium</b><small>Clases en vivo, simuladores ilimitados y flashcards. Escríbenos →</small></span>
+        <span className="ic"><Icon name="award" size={22} /></span>
+        <span><b>Curso CACES Premium</b><small>Clases en vivo, simuladores ilimitados y flashcards</small></span>
+        <Icon name="chevron" size={18} />
       </a>
     );
   }
   return (
     <section className="promo">
       <div className="promo-in">
-        <p className="eyebrow" style={{ color: 'var(--gold-on)' }}>Curso CACES Premium</p>
+        <p className="eyebrow">Curso CACES Premium</p>
         <h2>Prepárate con MEDUCATORS y llega seguro al CACES 2027</h2>
         <p>Estos simulacros son una muestra gratis. En el curso completo tienes todo para llegar listo o lista:</p>
         <ul className="feat">

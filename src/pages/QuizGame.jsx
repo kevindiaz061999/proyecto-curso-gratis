@@ -108,7 +108,7 @@ export default function QuizGame({ mode }) {
         <div className="g-intro">
           <span className="g-big" aria-hidden="true">{M.icon}</span>
           <h1>{M.name}</h1>
-          <p className="g-sub">{c.icon} {c.name}</p>
+          <p className="g-sub">{c.name}</p>
           <ul className="g-rules">{M.rules.map((r) => <li key={r}>{r}</li>)}</ul>
           {best != null && <p className="g-best">Tu récord: <b>{mode === 'relampago' ? `${best} pts` : `${best} aciertos`}</b></p>}
           {comps.length > 0 && (

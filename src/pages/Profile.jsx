@@ -79,11 +79,15 @@ export default function Profile() {
 function LevelCard({ stats }) {
   const lv = levelOf(stats.xp);
   return (
-    <section className="card stack" style={{ gap: 12 }}>
-      <div className="row between"><h2 className="h2">{lv.icon} Nivel {lv.n} · {lv.name}</h2><b>{stats.xp} XP</b></div>
-      <div className="xpbar light"><i style={{ width: Math.round(lv.pct * 100) + '%' }} /></div>
+    <section className="card level-card">
+      <div className="lc-top">
+        <span className="lc-badge">{lv.n}</span>
+        <div className="lc-name"><small>Nivel {lv.n}</small><b>{lv.name}</b></div>
+        <div className="lc-xp"><b>{stats.xp}</b><small>XP</small></div>
+      </div>
+      <div className="xpbar"><i style={{ width: Math.round(lv.pct * 100) + '%' }} /></div>
       <div className="levels">
-        {LEVELS.map((l, i) => <span key={l.name} className={i < lv.n ? 'ok' : ''} title={`${l.xp} XP`}>{l.icon}<small>{l.name}</small></span>)}
+        {LEVELS.map((l, i) => <span key={l.name} className={i < lv.n ? 'ok' : ''} title={`${l.xp} XP`}><b>{i + 1}</b><small>{l.name}</small></span>)}
       </div>
       <p className="small muted">Ganas XP con cada simulacro (hasta 300), la pregunta del día (15), los juegos (hasta 200) y las Ferias (hasta 400 si quedas 1.º). Racha más larga: 🔥 {stats.best_streak} días.</p>
     </section>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase.js';
 import { toastXP, confetti } from '../lib/game.js';
+import Icon from './Icon.jsx';
 
 // Pregunta del día: la misma para toda la carrera, una sola oportunidad
 export default function DailyCard({ full = false }) {
@@ -39,9 +40,9 @@ export default function DailyCard({ full = false }) {
   return (
     <section className="daily">
       <div className="daily-head">
-        <span className="pill gold">📅 Pregunta del día</span>
-        <span className="small muted">{q.component}</span>
-        {!res && <span className="small muted daily-xp">+15 XP</span>}
+        <span className="daily-t"><Icon name="calendar" size={18} /> Pregunta del día</span>
+        {!res && <span className="daily-xp">+15 XP</span>}
+        <span className="daily-comp">{q.component}</span>
       </div>
       <div className={'stem' + (full ? '' : ' clamp')} dangerouslySetInnerHTML={{ __html: q.stem }} />
       <div className="opts">
@@ -61,7 +62,7 @@ export default function DailyCard({ full = false }) {
       </div>
       {res && (
         <div className={'verdict-mini ' + (res.correct ? 'ok' : 'bad')}>
-          <b>{res.correct ? '¡Correcto! 🎉' : 'Esta vez no 😅'}</b>
+          <b>{res.correct ? '¡Correcto!' : 'Esta vez no'}</b>
           <span>{res.correct ? 'Sumaste 15 XP. Vuelve mañana para mantener tu racha.' : 'Sumaste 5 XP por intentarlo. Mañana hay otra.'}</span>
         </div>
       )}

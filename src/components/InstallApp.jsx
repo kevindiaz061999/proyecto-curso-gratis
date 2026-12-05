@@ -46,13 +46,13 @@ export default function InstallApp({ always = false }) {
           <b>Instala la app MEDUCATORS</b>
           <span>Ábrela desde tu pantalla de inicio, como cualquier app. Gratis y sin ocupar espacio.</span>
         </div>
-        <button className="btn gold sm" onClick={install}>📲 Instalar</button>
+        <button className="btn gold sm" onClick={install}>Instalar</button>
         {!always && <button className="install-x" aria-label="Ocultar" onClick={() => { localStorage.setItem('meducators:install-hide', '1'); setHidden(true); }}>✕</button>}
       </div>
 
       {help && (
         <Modal onClose={() => setHelp(false)}>
-          <h3>📲 Instalar MEDUCATORS</h3>
+          <h3>Instalar MEDUCATORS</h3>
           {ios ? (
             isIOSNotSafari() ? (
               <p>En iPhone la app se instala desde <b>Safari</b>. Copia <b>{location.host}</b>, ábrelo en Safari y sigue los pasos.</p>

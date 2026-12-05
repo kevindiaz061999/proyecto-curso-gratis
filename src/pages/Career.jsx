@@ -16,13 +16,14 @@ export default function Career() {
   return (
     <div className="wrap stack">
       <Link className="back" to="/">← Todas las carreras</Link>
-      <section className="chead" style={{ background: c.color }}>
-        <p className="eyebrow" style={{ color: '#fff', opacity: .85 }}>MEDUCATORS · {c.icon}</p>
+      <header className="phead" style={{ '--c': c.color }}>
+        <p className="eyebrow">MEDUCATORS</p>
         <h1>{c.name}</h1>
-      </section>
+        <p className="muted">{c.tag}</p>
+      </header>
       <div className="tabs" role="tablist">
-        <Link role="tab" className={tab === 'simulacros' ? 'on' : ''} to={`/carrera/${code}`}>🎯 Simulacros CACES 2027</Link>
-        <Link role="tab" className={tab === 'ferias' ? 'on' : ''} to={`/carrera/${code}/ferias`}>🏆 Ferias</Link>
+        <Link role="tab" className={tab === 'simulacros' ? 'on' : ''} to={`/carrera/${code}`}>Simulacros CACES 2027</Link>
+        <Link role="tab" className={tab === 'ferias' ? 'on' : ''} to={`/carrera/${code}/ferias`}>Ferias</Link>
       </div>
       {tab === 'ferias' ? <Ferias c={c} /> : <SimList c={c} />}
       <Promo />
@@ -109,7 +110,7 @@ export function SimList({ c, showDate = true }) {
         </div>
       ) : (
         <>
-          <p className="muted">Preguntas tipo CACES (Consejo de Aseguramiento de la Calidad de la Educación Superior) con la ponderación oficial por componente. Al terminar ves la respuesta correcta, la justificación y un <b>Tip MEDUCATORS</b> en cada pregunta.</p>
+          {!user && <p className="muted">Preguntas tipo CACES con la ponderación oficial por componente. Al terminar ves la respuesta correcta, la justificación y un <b>Tip MEDUCATORS</b> en cada pregunta.</p>}
           <h2 className="h2">Simulacros generales</h2>
           <div className="list">
             {gen.map((s) => {

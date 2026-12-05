@@ -3,9 +3,10 @@ import { CAREERS, CACES_MES, careerOf, shareLink } from '../lib/config.js';
 import { useAuth, profileComplete } from '../lib/auth.jsx';
 import { useStats, levelOf, BADGES } from '../lib/game.js';
 import { monthsUntil } from '../lib/util.js';
-import { Footer, Promo, Proof, Loading } from '../components/Layout.jsx';
+import { Footer, Promo, Loading } from '../components/Layout.jsx';
 import DailyCard from '../components/DailyCard.jsx';
 import InstallApp from '../components/InstallApp.jsx';
+import Icon, { CareerIcon } from '../components/Icon.jsx';
 
 export default function Home() {
   const { user, profile, loading } = useAuth();
@@ -17,34 +18,44 @@ export default function Home() {
 function Landing() {
   const { user } = useAuth();
   return (
-    <div className="wrap stack">
-      <section className="hero-home">
-        <div className="logo-card"><img src="/logo.png" alt="MEDUCATORS · Educación en salud del futuro" /></div>
-        <h1>MEDUCATORS, <span>la academia del futuro</span></h1>
-        <p>Simulacros gratuitos CACES 2027, juegos, concursos y ferias presenciales para estudiantes de salud de todo el Ecuador.</p>
-        {!user && <div className="row" style={{ justifyContent: 'center' }}><Link className="btn gold" to="/registro">Crear cuenta gratis</Link><Link className="btn light" to="/entrar">Ya tengo cuenta</Link></div>}
+    <div className="wrap stack-lg">
+      <section className="hero">
+        <p className="eyebrow">Educación en salud del futuro</p>
+        <h1>La academia del futuro para el <span>CACES 2027</span></h1>
+        <p className="lead">Simulacros gratuitos con la ponderación oficial, juegos para practicar cada día y ferias presenciales en tu universidad.</p>
+        {!user && (
+          <div className="row">
+            <Link className="btn" to="/registro">Crear cuenta gratis</Link>
+            <Link className="btn ghost" to="/entrar">Ya tengo cuenta</Link>
+          </div>
+        )}
+        <div className="hero-proof">
+          <b>Top 5 %</b>
+          <span>Unos 20 estudiantes MEDUCATORS quedaron en el top 5 % de mejores notas del CACES de mayo 2026.</span>
+        </div>
       </section>
 
-      <h2 className="h2">Elige tu carrera</h2>
-      <div className="careers">
-        {CAREERS.map((c) => (
-          <Link key={c.code} to={`/carrera/${c.code}`} className="career" style={{ '--cc': c.color, '--cc2': c.color2 }}>
-            <span className="ic" aria-hidden="true">{c.icon}</span>
-            <b>{c.name}</b>
-            <span>{c.tag}</span>
-          </Link>
-        ))}
-      </div>
+      <section className="stack">
+        <h2 className="h2">Elige tu carrera</h2>
+        <div className="careers">
+          {CAREERS.map((c) => (
+            <Link key={c.code} to={`/carrera/${c.code}`} className="career" style={{ '--cc': c.color }}>
+              <span className="career-ic"><CareerIcon code={c.code} size={24} /></span>
+              <span className="career-tx"><b>{c.name}</b><span>{c.tag}</span></span>
+              <Icon name="chevron" size={18} className="career-go" />
+            </Link>
+          ))}
+        </div>
+      </section>
 
-      <div className="why">
-        {[['📝', 'Simulacros CACES 2027', 'Con la ponderación oficial, justificación y Tip MEDUCATORS en cada pregunta.'],
-          ['🎮', 'Juegos y rachas', 'Pregunta del día, Reto Relámpago y Muerte Súbita. Sube de Estudiante a Leyenda.'],
-          ['🎪', 'MEDUCATORS Ferias', 'Concursos en vivo en tu universidad, podios y sorteo de becas.']].map(([ic, t, d]) => (
-          <div key={t}><span aria-hidden="true">{ic}</span><b>{t}</b><p className="small muted">{d}</p></div>
+      <section className="rowlist">
+        {[['clipboard', 'Simulacros CACES 2027', 'Generales de 100 preguntas y mini simulacros por componente, con justificación en cada respuesta.'],
+          ['zap', 'Práctica diaria', 'Pregunta del día, Reto Relámpago y Muerte Súbita. Sube de nivel y mantén tu racha.'],
+          ['users', 'MEDUCATORS Ferias', 'Concursos en vivo en tu universidad, podios y sorteo de becas.']].map(([ic, t, d]) => (
+          <div key={t}><span className="tile sm gold"><Icon name={ic} size={20} /></span><span><b>{t}</b><small>{d}</small></span></div>
         ))}
-      </div>
+      </section>
 
-      <Proof />
       <Promo />
       <InstallApp always />
       <Footer />
@@ -60,79 +71,79 @@ function Dashboard() {
   const date = CACES_MES[profile.caces_fecha];
   const days = date ? monthsUntil(date) : null;
   const got = stats ? BADGES.filter((b) => b.ok(stats)) : [];
+  const hour = new Date().getHours();
+  const hello = hour < 12 ? 'Buenos días' : hour < 19 ? 'Buenas tardes' : 'Buenas noches';
 
   return (
-    <div className="wrap stack">
-      <section className="dash-hero">
-        <div className="dh-top">
-          <div>
-            <p className="dh-eyebrow">{c.icon} {c.name}</p>
-            <h1>Hola, {profile.nombres.split(' ')[0]} 👋</h1>
-          </div>
-          {days > 0 && <div className="countdown"><b>{days}</b><span>días para el CACES<br />{profile.caces_fecha}</span></div>}
-        </div>
-        <div className="lvl">
-          <span className="lvl-ic" aria-hidden="true">{lv.icon}</span>
-          <div className="lvl-info">
-            <div className="row between"><b>Nivel {lv.n} · {lv.name}</b><span className="small">{stats?.xp ?? '…'} XP</span></div>
-            <div className="xpbar"><i style={{ width: Math.round(lv.pct * 100) + '%' }} /></div>
-            <span className="small">{lv.next ? `${lv.toNext} XP para ${lv.next.icon} ${lv.next.name}` : '¡Nivel máximo!'}</span>
-          </div>
-        </div>
-        <div className="dh-stats">
-          <div><b>🔥 {stats?.streak ?? 0}</b><span>racha</span></div>
-          <div><b>{stats?.best_general != null ? stats.best_general.toFixed(1) : '—'}</b><span>mejor nota</span></div>
-          <div><b>{stats?.sims ?? 0}</b><span>simulacros</span></div>
-          <div><b>{stats?.rank_week ? '#' + stats.rank_week : '—'}</b><span>ranking semana</span></div>
+    <div className="wrap stack-lg">
+      <section className="greet">
+        <div>
+          <p className="muted">{hello},</p>
+          <h1>{profile.nombres.split(' ')[0]}</h1>
+          <p className="greet-sub"><CareerIcon code={c.code} size={16} /> {c.name}{days > 0 && <> · <b>{days} días</b> para el CACES de {profile.caces_fecha.split(' ')[0].toLowerCase()}</>}</p>
         </div>
       </section>
 
-      <InstallApp />
+      <section className="card level-card">
+        <div className="lc-top">
+          <span className="lc-badge">{lv.n}</span>
+          <div className="lc-name"><small>Nivel {lv.n}</small><b>{lv.name}</b></div>
+          <div className="lc-xp"><b>{stats?.xp ?? 0}</b><small>XP</small></div>
+        </div>
+        <div className="xpbar"><i style={{ width: Math.max(2, Math.round(lv.pct * 100)) + '%' }} /></div>
+        <p className="small muted">{lv.next ? `${lv.toNext} XP para ${lv.next.name}` : 'Llegaste al nivel máximo'}</p>
+        <div className="stats4">
+          <div><Icon name="flame" size={18} /><b>{stats?.streak ?? 0}</b><span>días de racha</span></div>
+          <div><Icon name="star" size={18} /><b>{stats?.best_general != null ? stats.best_general.toFixed(1) : '–'}</b><span>mejor nota</span></div>
+          <div><Icon name="clipboard" size={18} /><b>{stats?.sims ?? 0}</b><span>simulacros</span></div>
+          <div><Icon name="trophy" size={18} /><b>{stats?.rank_week ? '#' + stats.rank_week : '–'}</b><span>esta semana</span></div>
+        </div>
+      </section>
 
-      {!profile.caces_fecha || profile.caces_fecha === 'Aún no sé' ? (
-        <Link className="hint" to="/simulacros">🗓️ <span><b>¿Rindes el CACES en mayo u octubre 2027?</b> Elígelo y te armamos la cuenta regresiva.</span></Link>
-      ) : null}
       {stats && !stats.played_today && stats.streak > 0 && (
-        <div className="hint warn">🔥 <span><b>No pierdas tu racha de {stats.streak} días.</b> Responde la pregunta del día o juega un reto.</span></div>
+        <div className="notice"><Icon name="flame" size={18} /><span>Mantén tu racha de <b>{stats.streak} días</b>: responde la pregunta de hoy.</span></div>
+      )}
+      {(!profile.caces_fecha || profile.caces_fecha === 'Aún no sé') && (
+        <Link className="notice" to="/simulacros"><Icon name="calendar" size={18} /><span>Elige si rindes el CACES en <b>mayo u octubre 2027</b> para ver tu cuenta regresiva.</span><Icon name="chevron" size={16} /></Link>
       )}
 
-      <div className="big2">
-        <Link to="/simulacros" className="bigcard sim">
-          <span className="bc-ic" aria-hidden="true">📝</span>
+      <section className="big2">
+        <Link to="/simulacros" className="bigcard">
+          <span className="bc-ic"><Icon name="clipboard" size={26} /></span>
           <b>Simulacros CACES 2027</b>
-          <span>Generales de 100 preguntas y mini simulacros por componente de {c.name}.</span>
-          <span className="bc-go">Practicar →</span>
+          <span>Generales y por componente de {c.name}</span>
+          <span className="bc-go">Practicar <Icon name="chevron" size={16} /></span>
         </Link>
-        <Link to="/arena" className="bigcard feria">
-          <span className="bc-ic" aria-hidden="true">🎪</span>
+        <Link to="/arena" className="bigcard alt">
+          <span className="bc-ic"><Icon name="target" size={26} /></span>
           <b>MEDUCATORS Ferias</b>
-          <span>Juegos, concursos en vivo con podio y sorteo de becas.</span>
-          <span className="bc-go">Jugar →</span>
+          <span>Juegos, concursos en vivo y becas</span>
+          <span className="bc-go">Jugar <Icon name="chevron" size={16} /></span>
         </Link>
-      </div>
+      </section>
 
       <DailyCard />
 
-      <section className="card stack" style={{ gap: 12 }}>
+      <section className="card stack" style={{ gap: 14 }}>
         <div className="row between">
-          <h2 className="h2">Mis logros</h2>
-          <Link to="/perfil#logros" className="small">{got.length}/{BADGES.length} · Ver todos</Link>
+          <h2 className="h3">Logros</h2>
+          <Link to="/perfil#logros" className="link-sm">{got.length} de {BADGES.length}<Icon name="chevron" size={14} /></Link>
         </div>
         <div className="badges compact">
-          {BADGES.slice(0, 8).map((b) => {
+          {BADGES.slice(0, 6).map((b) => {
             const ok = got.includes(b);
             return <div key={b.id} className={'badge' + (ok ? ' ok' : '')} title={b.desc}><span>{b.icon}</span><small>{b.name}</small></div>;
           })}
         </div>
       </section>
 
+      <InstallApp />
       <Promo compact />
 
-      <div className="share">
-        <b>¿Tienes panas de {c.name} que dan el CACES en 2027?</b> Invítalos y compitan en el ranking. 💙{' '}
-        <a className="btn gold sm" style={{ marginTop: 10 }} target="_blank" rel="noopener"
-          href={shareLink(`Estoy practicando para el CACES 2027 con MEDUCATORS 🩺 Simulacros gratis, juegos y ranking por universidad. Únete: ${location.origin}`)}>Invitar por WhatsApp</a>
-      </div>
+      <a className="invite" target="_blank" rel="noopener"
+        href={shareLink(`Estoy practicando para el CACES 2027 con MEDUCATORS. Simulacros gratis, juegos y ranking por universidad: ${location.origin}`)}>
+        <Icon name="share" size={18} /><span>Invita a tus compañeros de {c.name} y compitan en el ranking</span><Icon name="chevron" size={16} />
+      </a>
       <Footer />
     </div>
   );

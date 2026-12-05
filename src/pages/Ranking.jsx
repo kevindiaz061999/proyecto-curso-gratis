@@ -26,16 +26,16 @@ export default function Ranking() {
   const me = rows?.find((r) => r.yo);
 
   return (
-    <div className="wrap stack">
-      <section className="band">
-        <p className="eyebrow">{c.icon} {c.name}</p>
+    <div className="wrap stack-lg">
+      <header className="phead">
+        <p className="eyebrow">{c.name}</p>
         <h1>Ranking</h1>
-        <p>Gana XP con simulacros, juegos y ferias. El ranking semanal se reinicia cada 7 días: siempre hay chance de llegar al podio.</p>
-      </section>
+        <p className="muted">Gana XP con simulacros, juegos y ferias. El ranking semanal cuenta los últimos 7 días: siempre hay chance de llegar al podio.</p>
+      </header>
 
-      <div className="seg">
-        <button className={view === 'personas' ? 'on' : ''} onClick={() => setView('personas')}>🧑‍⚕️ Estudiantes</button>
-        <button className={view === 'copa' ? 'on' : ''} onClick={() => setView('copa')}>🏫 Copa Universidades</button>
+      <div className="seg full">
+        <button className={view === 'personas' ? 'on' : ''} onClick={() => setView('personas')}>Estudiantes</button>
+        <button className={view === 'copa' ? 'on' : ''} onClick={() => setView('copa')}>Copa Universidades</button>
       </div>
 
       {view === 'personas' ? <>

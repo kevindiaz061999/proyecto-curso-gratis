@@ -7,12 +7,12 @@ export default function Simulacros() {
   const { profile } = useAuth();
   const c = careerOf(profile.carrera);
   return (
-    <div className="wrap stack">
-      <section className="band">
-        <p className="eyebrow">{c.icon} {c.name}</p>
+    <div className="wrap stack-lg">
+      <header className="phead">
+        <p className="eyebrow">{c.name}</p>
         <h1>Simulacros CACES 2027</h1>
-        <p>Generales de 100 preguntas con la ponderación oficial y mini simulacros por componente. Cada simulacro terminado te da XP.</p>
-      </section>
+        <p className="muted">Generales de 100 preguntas con la ponderación oficial y mini simulacros por componente. Cada simulacro terminado suma XP.</p>
+      </header>
       <CacesDate />
       <SimList c={c} showDate={false} />
       <Promo compact />

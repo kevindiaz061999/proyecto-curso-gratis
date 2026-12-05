@@ -18,7 +18,7 @@ export default function Ferias() {
   const [creating, setCreating] = useState(false);
   const [results, setResults] = useState(null);
 
-  const load = () => supabase.from('contests').select('id,code,title,career,state,current_index,question_ids,seconds_per_q,created_at,finished_at,contest_players(count)').order('created_at', { ascending: false }).limit(100)
+  const load = () => supabase.from('contests').select('id,code,title,career,mode,state,current_index,question_ids,seconds_per_q,created_at,finished_at,contest_players(count)').order('created_at', { ascending: false }).limit(100)
     .then(({ data }) => setRows(data || []));
   useEffect(() => { load(); }, []);
 
@@ -46,7 +46,7 @@ export default function Ferias() {
                 const [label, cls] = STATE[c.state];
                 return (
                   <tr key={c.id}>
-                    <td><b>{c.title}</b></td>
+                    <td><b>{c.title}</b><br /><span className="small muted">{c.mode === 'libre' ? 'Libre (asincrónico)' : 'En vivo'}</span></td>
                     <td>{careerOf(c.career)?.name}</td>
                     <td><code>{c.code}</code></td>
                     <td className="num">{c.question_ids.length}</td>
@@ -54,7 +54,7 @@ export default function Ferias() {
                     <td><span className={'pill ' + cls}>{label}</span></td>
                     <td>{fmtDateTime(c.created_at)}</td>
                     <td className="row" style={{ gap: 8, flexWrap: 'nowrap' }}>
-                      {c.state !== 'finished' && <a className="btn sm gold" href={`/feria/${c.id}`} target="_blank" rel="noopener">Proyectar</a>}
+                      {c.state !== 'finished' && <a className="btn sm gold" href={`/feria/${c.id}`} target="_blank" rel="noopener">{c.mode === 'libre' ? 'Ranking / cerrar' : 'Proyectar'}</a>}
                       {c.state !== 'finished' && <a className="linkbtn" href={`/cartel/${c.id}`} target="_blank" rel="noopener">Imprimir QR</a>}
                       <button className="linkbtn" onClick={() => setResults(c)}>Resultados</button>
                       <button className="linkbtn" style={{ color: 'var(--bad)' }} onClick={() => remove(c)}>Eliminar</button>
@@ -73,7 +73,7 @@ export default function Ferias() {
 }
 
 function Creator({ onClose }) {
-  const [v, setV] = useState({ title: '', career: 'med', n: 10, secs: 30, component: '' });
+  const [v, setV] = useState({ title: '', career: 'med', n: 10, secs: 30, component: '', mode: 'libre' });
   const [comps, setComps] = useState([]);
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
@@ -93,7 +93,7 @@ function Creator({ onClose }) {
     if (error || !qs?.length) { setBusy(false); return setErr('No hay preguntas publicadas para esa carrera o componente.'); }
     let tries = 0, res;
     do {
-      res = await supabase.from('contests').insert({ title: v.title.trim(), career: v.career, code: newCode(), question_ids: qs.map((q) => q.id), seconds_per_q: Math.min(180, Math.max(10, +v.secs || 30)) });
+      res = await supabase.from('contests').insert({ mode: v.mode, title: v.title.trim(), career: v.career, code: newCode(), question_ids: qs.map((q) => q.id), seconds_per_q: Math.min(180, Math.max(10, +v.secs || 30)) });
     } while (res.error?.code === '23505' && ++tries < 5);
     setBusy(false);
     if (res.error) return setErr(res.error.message);
@@ -103,6 +103,13 @@ function Creator({ onClose }) {
   return (
     <Modal onClose={onClose}>
       <h3>Nuevo concurso · MEDUCATORS Feria</h3>
+      <div className="seg full">
+        <button type="button" className={v.mode === 'libre' ? 'on' : ''} onClick={() => setV({ ...v, mode: 'libre' })}>Libre · cada uno a su hora</button>
+        <button type="button" className={v.mode === 'vivo' ? 'on' : ''} onClick={() => setV({ ...v, mode: 'vivo' })}>En vivo · con proyector</button>
+      </div>
+      <p className="small muted">{v.mode === 'libre'
+        ? 'Los estudiantes escanean el QR y juegan cuando quieran, a cualquier hora. Tú cierras el concurso al final y salen los ganadores.'
+        : 'Todos responden al mismo tiempo mientras tú pasas las preguntas en el proyector.'}</p>
       <label className="fld"><span>Nombre</span><input value={v.title} onChange={set('title')} placeholder="Feria UCE · Ronda 1" /></label>
       <label className="fld"><span>Carrera</span><select value={v.career} onChange={(e) => setV({ ...v, career: e.target.value, component: '' })}>{CAREERS.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}</select></label>
       <label className="fld"><span>Componente (mini simulacro de concurso)</span><select value={v.component} onChange={set('component')}><option value="">Todos los componentes</option>{comps.map((c) => <option key={c}>{c}</option>)}</select></label>

@@ -74,11 +74,13 @@ export function useContest(id, { answers = false } = {}) {
 
   useEffect(() => {
     if (!contest) return;
+    // En modo libre el celular del estudiante no descarga las respuestas
+    if (contest.mode === 'libre' && !answers) { setQs({}); return; }
     const key = contest.question_ids.join(',');
     if (loadedIds.current === key) return;
     loadedIds.current = key;
     loadQuestions(contest.question_ids).then(setQs).catch(() => setErr('No se pudieron cargar las preguntas.'));
-  }, [contest]);
+  }, [contest, answers]);
 
   return { contest, setContest, qs, players, ans, setAns, err };
 }

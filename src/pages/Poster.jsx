@@ -14,7 +14,7 @@ export default function Poster() {
 
   useEffect(() => {
     if (general) return;
-    supabase.from('contests').select('id,code,title,career,question_ids,seconds_per_q,state').eq('id', id).maybeSingle()
+    supabase.from('contests').select('id,code,title,career,mode,question_ids,seconds_per_q,state').eq('id', id).maybeSingle()
       .then(({ data }) => (data ? setContest(data) : setErr('Este concurso no existe.')));
   }, [id, general]);
 
@@ -49,7 +49,7 @@ export default function Poster() {
             <h1>Escanea y crea tu cuenta</h1>
             <p className="po-sub">Simulacros, juegos, ranking por universidad y sorteo de becas.</p>
           </> : <>
-            <p className="po-eyebrow">Concurso en vivo{c ? ` · ${c.name}` : ''}</p>
+            <p className="po-eyebrow">{contest.mode === 'libre' ? 'Concurso · juega cuando quieras' : 'Concurso en vivo'}{c ? ` · ${c.name}` : ''}</p>
             <h1>{contest.title}</h1>
             <p className="po-sub">{contest.question_ids.length} preguntas tipo CACES · {contest.seconds_per_q} s cada una · premios para el podio</p>
           </>}
@@ -64,7 +64,7 @@ export default function Poster() {
         <ol className="po-steps">
           <li><b>1</b><span>Escanea el código con la cámara de tu celular</span></li>
           <li><b>2</b><span>Crea tu cuenta gratis en 1 minuto (o entra si ya tienes)</span></li>
-          <li><b>3</b><span>{general ? 'Empieza a practicar para el CACES 2027' : '¡Listo! Mira la pantalla y responde rápido para subir al podio'}</span></li>
+          <li><b>3</b><span>{general ? 'Empieza a practicar para el CACES 2027' : contest.mode === 'libre' ? 'Responde las preguntas cuando quieras. ¡Los ganadores se anuncian al cierre!' : '¡Listo! Mira la pantalla y responde rápido para subir al podio'}</span></li>
         </ol>
 
         <footer className="po-foot">

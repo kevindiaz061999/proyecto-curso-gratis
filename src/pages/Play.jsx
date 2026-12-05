@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabase.js';
 import { useAuth } from '../lib/auth.jsx';
 import { useContest, useServerOffset, useCountdown, OPT_COLORS, OPT_SHAPES } from '../lib/contest.js';
 import { confetti, statsChanged } from '../lib/game.js';
+import PlayLibre from './PlayLibre.jsx';
 
 export default function Play() {
   const { id } = useParams();
@@ -97,6 +98,8 @@ function Live({ id }) {
   if (!me) {
     return <div className="play-screen">{head}<div className="play-center"><p>No estás inscrito en este concurso.</p><Link className="btn gold" to="/jugar">Ingresar código</Link></div></div>;
   }
+  if (contest.mode === 'libre') return <PlayLibre contest={contest} me={me} players={players} head={head} />;
+
 
   if (contest.state === 'lobby') {
     return (

@@ -614,3 +614,34 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .9rem; }
   .poster-page { padding: 0; background: #fff; display: block; min-height: 0; }
   .poster { width: 210mm; height: 297mm; max-width: none; box-shadow: none; aspect-ratio: auto; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* ===== Legibilidad: cajas blancas con texto oscuro fijo (también en modo oscuro) ===== */
+.pq-stem, .hq-stem, .hq-reveal .fb, .hl-join, .poster { color: #0f1b2d; }
+.pq-stem *, .hq-stem *, .hq-reveal .fb *, .hl-join * { color: inherit; }
+.hq-reveal .fb { color: #33415c; }
+.hq-reveal .fb b, .hq-reveal .fb strong { color: #0b2a4a; }
+.pq-stem td, .pq-stem th, .hq-stem td, .hq-stem th, .hq-reveal .fb td, .hq-reveal .fb th { border-color: #dde3ec; }
+.hq-opt .tx, .hq-opt .tx * , .pq-opt, .pq-opt * { color: #fff; }
+.hq-top, .hq-top * { color: #fff; }
+.hq-top small { opacity: .7; }
+
+/* Concurso libre */
+.pq-opts.list1 { grid-template-columns: 1fr; }
+.pq-opts.list1 .pq-opt { grid-template-columns: auto 1fr; justify-items: start; text-align: left; min-height: 64px; padding: 14px 16px; gap: 12px; font-size: .95rem; align-items: center; }
+.libre-res { padding: 28px 12px; }
+.libre-res .btn { min-width: 220px; }
+.play-screen .g-rules { max-width: 460px; }
+.play-screen .g-rules li { color: #fff; }
+.libre-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; margin-top: 6px; }
+.libre-kpis div { background: #f3f5f9; border-radius: 12px; padding: 10px 6px; display: grid; }
+.libre-kpis b { font-family: var(--display); font-size: 1.8rem; color: #0b2a4a; line-height: 1.1; }
+.libre-kpis span { font-size: .78rem; color: #4a5a75; font-family: var(--body); font-weight: 600; }
+.hl-join .libre-kpis span { font-size: .78rem; }
+.libre-rank { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.libre-rank li { display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 10px 16px; animation: pop .4s; }
+.libre-rank li:nth-child(-n+3) { background: rgba(217,168,74,.16); border-color: rgba(217,168,74,.4); }
+.libre-rank .rk { font-family: var(--display); font-weight: 800; font-size: 1.4rem; text-align: center; color: #fff; }
+.libre-rank .who { display: grid; color: #fff; }
+.libre-rank .who b { font-size: 1.15rem; }
+.libre-rank .who small { opacity: .7; font-size: .85rem; }
+.libre-rank .pts { font-family: var(--display); font-weight: 800; font-size: 1.5rem; color: var(--gold-2); font-variant-numeric: tabular-nums; }

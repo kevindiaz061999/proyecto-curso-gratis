@@ -69,6 +69,7 @@ export default function Host() {
   });
 
   if (err) return <div className="wrap"><p className="err">{err}</p><Link to="/admin/ferias">← Volver</Link></div>;
+  if (contest?.mode === 'libre') return <LibreBoard contest={contest} players={players} qr={qr} busy={busy} msg={msg} finish={finish} />;
   if (!contest || !qs) return <div className="host"><p className="loading"><span className="spinner" />Cargando concurso…</p></div>;
   const c = careerOf(contest.career);
 
@@ -144,6 +145,59 @@ export default function Host() {
         {contest.state === 'question' && <button className="btn light" disabled={busy} onClick={nextAction}>Revelar respuesta</button>}
         {contest.state === 'reveal' && <button className="btn gold" disabled={busy} onClick={nextAction}>{idx + 1 < total ? 'Siguiente pregunta →' : '🏆 Ver podio'}</button>}
         {contest.state !== 'finished' && <span className="small">Espacio o → para avanzar</span>}
+      </footer>
+    </div>
+  );
+}
+
+// Concurso LIBRE: tablero con el avance y el ranking en vivo; el docente lo cierra cuando quiera
+function LibreBoard({ contest, players, qr, busy, msg, finish }) {
+  const total = contest.question_ids.length;
+  const c = careerOf(contest.career);
+  const started = players.filter((p) => p.started_at).length;
+  const finished = players.filter((p) => p.finished_at).length;
+  const ranked = [...players].filter((p) => p.started_at).sort((a, b) => b.score - a.score || b.correct - a.correct);
+  const closed = contest.state === 'finished';
+  return (
+    <div className="host">
+      <header className="host-top">
+        <img src="/logo.png" alt="MEDUCATORS" />
+        <div><b>{contest.title}</b><span>Concurso libre · {c?.name} · {total} preguntas · {contest.seconds_per_q} s c/u</span></div>
+        <span className="host-code">Código <b>{contest.code}</b></span>
+        <Link className="host-exit" to="/admin/ferias" title="Salir">✕</Link>
+      </header>
+      {closed ? <Final players={players} total={total} /> : (
+        <main className="host-lobby">
+          <div className="hl-join">
+            <p>Escanea y juega cuando quieras</p>
+            {qr && <img className="qr" src={qr} alt="Código QR del concurso" />}
+            <div className="hl-code">{contest.code}</div>
+            <div className="libre-kpis">
+              <div><b>{players.length}</b><span>inscritos</span></div>
+              <div><b>{started}</b><span>jugando o jugaron</span></div>
+              <div><b>{finished}</b><span>terminaron</span></div>
+            </div>
+          </div>
+          <div className="hl-players">
+            <h2>Ranking en vivo</h2>
+            {!ranked.length ? <p className="muted">Aún nadie ha jugado.</p> : (
+              <ol className="libre-rank">
+                {ranked.slice(0, 12).map((p, i) => (
+                  <li key={p.user_id}>
+                    <span className="rk">{i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</span>
+                    <span className="who"><b>{p.display_name}</b><small>{shortUni(p.universidad)} · {p.finished_at ? `${p.correct}/${total} ✓` : `jugando (${p.current_q + 1}/${total})`}</small></span>
+                    <span className="pts">{p.score}</span>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </div>
+        </main>
+      )}
+      <footer className="host-ctrl">
+        {msg && <span className="err">{msg}</span>}
+        {!closed && <button className="btn gold" disabled={busy || !started} onClick={() => { if (confirm('¿Cerrar el concurso? Nadie más podrá jugar y se anunciarán los ganadores.')) finish(); }}>🏆 Cerrar concurso y ver ganadores</button>}
+        {!closed && <span className="small">El ranking se actualiza solo. Quien esté jugando al cerrar se queda con lo que lleve.</span>}
       </footer>
     </div>
   );

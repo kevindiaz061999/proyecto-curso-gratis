@@ -20,6 +20,7 @@ import Play from './pages/Play.jsx';
 import Host from './pages/Host.jsx';
 import Poster from './pages/Poster.jsx';
 import Admin from './admin/Admin.jsx';
+import UpdatePrompt from './components/UpdatePrompt.jsx';
 
 // Exige sesión y perfil completo; si no, manda a entrar o a completar datos
 export function RequireUser({ children }) {
@@ -98,6 +99,7 @@ export default function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       {showNav && <BottomNav />}
+      <UpdatePrompt />
     </div>
   );
 }

@@ -8,16 +8,16 @@ export const CAREERS = [
   { code: 'med', name: 'Medicina', color: '#006192', color2: '#003D8F', icon: '🩺', tag: 'Medicina Interna, Pediatría, Gíneco-Obstetricia, Cirugía y más' },
   { code: 'enf', name: 'Enfermería', color: '#006192', color2: '#003D8F', icon: '💉', tag: 'Fundamentos, cuidado del adulto, materno-infantil y comunitario' },
   { code: 'odo', name: 'Odontología', color: '#006192', color2: '#003D8F', icon: '🦷', tag: 'Operatoria, endodoncia, periodoncia, cirugía y más' },
-  { code: 'psi', name: 'Psicología', color: '#006192', color2: '#003D8F', icon: '🧠', tag: 'Evaluación, psicopatología, intervención y psicología social' },
-  { code: 'psc', name: 'Psicología Clínica', color: '#006192', color2: '#003D8F', icon: '💬', tag: 'Psicodiagnóstico, psicoterapia, salud mental comunitaria' }
+  { code: 'psi', name: 'Psicología', color: '#006192', color2: '#003D8F', icon: '🧠', tag: 'Intervención clínica, evaluación, psicopatología, intervención psicosocial y ética' },
+  { code: 'psc', name: 'Psicología Clínica', color: '#006192', color2: '#003D8F', icon: '💬', tag: 'Psicoterapia, psicodiagnóstico, psicopatología, intervención psicosocial y ética' }
 ];
 // Grupos de WhatsApp por carrera (repaso, avisos y simuladores). null = aún no hay grupo
 export const WA_GROUPS = {
   med: 'https://chat.whatsapp.com/DeYicCESDn2IsK1KhyJUEZ',
   enf: 'https://chat.whatsapp.com/IXmPn1HQssqILkpmHPOy58',
   odo: 'https://chat.whatsapp.com/HzF2csHZBDjAeXLeJ5H01d',
-  psi: null,
-  psc: null
+  psi: 'https://chat.whatsapp.com/H1BiWGUdO5891IX4gew0kt',
+  psc: 'https://chat.whatsapp.com/H1BiWGUdO5891IX4gew0kt'
 };
 export const careerOf = (code) => CAREERS.find((c) => c.code === code);
 

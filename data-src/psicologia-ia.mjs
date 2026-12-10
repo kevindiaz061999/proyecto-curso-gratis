@@ -1,5 +1,5 @@
 // Primer lote de preguntas tipo CACES para Psicología y Psicología Clínica.
-// Redactadas con IA: se cargan como BORRADOR y un docente debe revisarlas y aprobarlas en el panel.
+// Primer lote; ahora publicado con la estructura oficial CACES (ver scripts/psicologia-caces.mjs).
 // Formato: [componente, enunciado, [opciones], índice correcto, justificación, tip]
 
 export const PSI = [

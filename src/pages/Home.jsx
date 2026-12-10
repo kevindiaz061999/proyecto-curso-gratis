@@ -25,7 +25,7 @@ function Landing() {
         <p className="lead">Simulacros gratuitos con la ponderación oficial, juegos para practicar cada día y ferias presenciales en tu universidad.</p>
         {!user && (
           <div className="row">
-            <Link className="btn" to="/registro">Crear cuenta gratis</Link>
+            <Link className="btn gold" to="/registro">Crear cuenta gratis</Link>
             <Link className="btn ghost" to="/entrar">Ya tengo cuenta</Link>
           </div>
         )}

@@ -13,10 +13,25 @@
   <meta property="og:image" content="/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 </head>
 <body>
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
+  <script>
+    // Oculta la insignia flotante "Powered by Netlify" que tapa el menú inferior
+    (function () {
+      function hide() {
+        var root = document.getElementById('root');
+        document.querySelectorAll('body > *:not(script):not(#root), [id*="netlify-badge"], netlify-badge, [class*="netlify-badge"]').forEach(function (el) {
+          if (el === root || (root && root.contains(el))) return;
+          var t = (el.textContent || '') + (el.shadowRoot ? el.shadowRoot.textContent : '');
+          if (/netlify/i.test(t) || /netlify/i.test(el.tagName + ' ' + el.id + ' ' + el.className)) el.style.setProperty('display', 'none', 'important');
+        });
+      }
+      new MutationObserver(hide).observe(document.documentElement, { childList: true, subtree: true });
+      window.addEventListener('load', hide);
+    })();
+  </script>
 </body>
 </html>

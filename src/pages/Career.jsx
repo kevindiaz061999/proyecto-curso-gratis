@@ -5,6 +5,7 @@ import { useAuth, profileComplete } from '../lib/auth.jsx';
 import { careerOf, CACES_FECHAS, CACES_MES, waLink } from '../lib/config.js';
 import { monthsUntil } from '../lib/util.js';
 import { Footer, Promo, Proof } from '../components/Layout.jsx';
+import Icon from '../components/Icon.jsx';
 
 export default function Career() {
   const { code, tab = 'simulacros' } = useParams();
@@ -148,10 +149,10 @@ export function SimList({ c, showDate = true }) {
 
 function Ferias({ c }) {
   const items = [
-    { ic: '🏆', t: 'Concursos de conocimiento', d: 'Trivias en vivo en tu universidad: responde rápido desde tu celular y sube al podio. Premios para los tres primeros.' },
-    { ic: '⏱️', t: 'Mini simulacros de concurso', d: 'Simulacros CACES cortos contra reloj. El ranking se ve en pantalla gigante y en la app.' },
-    { ic: '🎓', t: 'Sorteo de becas', d: 'Becas para el curso CACES Premium entre todos los inscritos en la feria.' },
-    { ic: '🎁', t: 'Premios y merch', d: 'Ropa y accesorios de la Tienda MEDUCATORS para los ganadores.' }
+    { ic: 'trophy', t: 'Concursos de conocimiento', d: 'Trivias en vivo en tu universidad: responde rápido desde tu celular y sube al podio. Premios para los tres primeros.' },
+    { ic: 'timer', t: 'Mini simulacros de concurso', d: 'Simulacros CACES cortos contra reloj. El ranking se ve en pantalla gigante y en la app.' },
+    { ic: 'cap', t: 'Sorteo de becas', d: 'Becas para el curso CACES Premium entre todos los inscritos en la feria.' },
+    { ic: 'gift', t: 'Premios y merch', d: 'Ropa y accesorios de la Tienda MEDUCATORS para los ganadores.' }
   ];
   return (
     <>
@@ -161,7 +162,7 @@ function Ferias({ c }) {
         <p className="muted">Llevamos la preparación del CACES a tu universidad con juegos, concursos y becas para estudiantes de {c.name}. Los concursos se juegan desde esta app con tu cuenta.</p>
       </div>
       <div className="feria-grid">
-        {items.map((x) => <div className="feria" key={x.t}><span className="ic" aria-hidden="true">{x.ic}</span><h3>{x.t}</h3><p className="muted small">{x.d}</p></div>)}
+        {items.map((x) => <div className="feria" key={x.t}><span className="ic" aria-hidden="true"><Icon name={x.ic} size={22} /></span><h3>{x.t}</h3><p className="muted small">{x.d}</p></div>)}
       </div>
       <div className="share stack" style={{ gap: 8 }}>
         <b>¿Quieres una MEDUCATORS Feria en tu universidad?</b>

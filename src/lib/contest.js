@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { supabase } from './supabase.js';
 import { loadQuestions } from '../pages/Exam.jsx';
 
-export const OPT_COLORS = ['#d64550', '#2f6fdb', '#d4941c', '#2e8b57', '#7c5cc4'];
+export const OPT_COLORS = ['#003D8F', '#D96E10', '#1A8FD1', '#3F4850', '#006192'];
 export const OPT_SHAPES = ['▲', '◆', '●', '■', '★'];
 
 // Diferencia entre el reloj del servidor y el del dispositivo

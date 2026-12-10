@@ -22,7 +22,7 @@ export default function Poster() {
     : contest ? `${location.origin}/jugar?code=${contest.code}&c=${contest.career}` : '';
 
   useEffect(() => {
-    if (url) QRCode.toDataURL(url, { width: 900, margin: 1, errorCorrectionLevel: 'M', color: { dark: '#0b2a4a' } }).then(setQr);
+    if (url) QRCode.toDataURL(url, { width: 900, margin: 1, errorCorrectionLevel: 'M', color: { dark: '#003D8F' } }).then(setQr);
   }, [url]);
 
   if (err) return <div className="wrap"><p className="err">{err}</p><Link to="/admin/ferias">← Volver</Link></div>;

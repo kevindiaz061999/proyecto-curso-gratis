@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Modal } from './Layout.jsx';
+import Icon from '../components/Icon.jsx';
 
 // Guarda el aviso de instalación de Android/Chrome apenas llega
 let deferred = null;
@@ -47,7 +48,7 @@ export default function InstallApp({ always = false }) {
           <span>Ábrela desde tu pantalla de inicio, como cualquier app. Gratis y sin ocupar espacio.</span>
         </div>
         <button className="btn gold sm" onClick={install}>Instalar</button>
-        {!always && <button className="install-x" aria-label="Ocultar" onClick={() => { localStorage.setItem('meducators:install-hide', '1'); setHidden(true); }}>✕</button>}
+        {!always && <button className="install-x" aria-label="Ocultar" onClick={() => { localStorage.setItem('meducators:install-hide', '1'); setHidden(true); }}><Icon name="close" size={18} /></button>}
       </div>
 
       {help && (
@@ -59,15 +60,15 @@ export default function InstallApp({ always = false }) {
             ) : (
               <ol className="steps">
                 <li><span className="st-ic">⬆️</span><span>Toca el botón <b>Compartir</b> (el cuadrado con la flecha), abajo o arriba de Safari.</span></li>
-                <li><span className="st-ic">➕</span><span>Baja y elige <b>“Agregar a pantalla de inicio”</b>.</span></li>
-                <li><span className="st-ic">✅</span><span>Toca <b>“Agregar”</b>. ¡Listo! Busca el ícono de MEDUCATORS en tu pantalla.</span></li>
+                <li><span className="st-ic"><Icon name="plus" size={18} /></span><span>Baja y elige <b>“Agregar a pantalla de inicio”</b>.</span></li>
+                <li><span className="st-ic"><Icon name="check" size={18} /></span><span>Toca <b>“Agregar”</b>. ¡Listo! Busca el ícono de MEDUCATORS en tu pantalla.</span></li>
               </ol>
             )
           ) : (
             <ol className="steps">
               <li><span className="st-ic">⋮</span><span>Toca el menú de tres puntos de <b>Chrome</b>, arriba a la derecha.</span></li>
-              <li><span className="st-ic">📲</span><span>Elige <b>“Instalar app”</b> o <b>“Agregar a pantalla de inicio”</b>.</span></li>
-              <li><span className="st-ic">✅</span><span>Confirma con <b>“Instalar”</b>. ¡Listo!</span></li>
+              <li><span className="st-ic"><Icon name="phone" size={18} /></span><span>Elige <b>“Instalar app”</b> o <b>“Agregar a pantalla de inicio”</b>.</span></li>
+              <li><span className="st-ic"><Icon name="check" size={18} /></span><span>Confirma con <b>“Instalar”</b>. ¡Listo!</span></li>
             </ol>
           )}
           <button className="btn" onClick={() => setHelp(false)}>Entendido</button>

@@ -53,8 +53,8 @@ function Theme() {
   useEffect(() => {
     const c = careerOf(profile?.carrera);
     const root = document.documentElement.style;
-    root.setProperty('--c', c?.color || '#034c8c');
-    root.setProperty('--c2', c?.color2 || '#0a3566');
+    root.setProperty('--c', c?.color || '#006192');
+    root.setProperty('--c2', c?.color2 || '#003D8F');
   }, [profile?.carrera]);
   return null;
 }

@@ -3,6 +3,7 @@ import { supabase } from '../lib/supabase.js';
 import { CAREERS, careerOf } from '../lib/config.js';
 import { download, fmtDateTime, toCSV, waNumber } from '../lib/util.js';
 import { Modal } from '../components/Layout.jsx';
+import { Medal } from '../components/Icon.jsx';
 
 const STATE = { lobby: ['Esperando', 'gold'], question: ['En juego', 'ok'], reveal: ['En juego', 'ok'], finished: ['Terminado', ''] };
 const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -150,11 +151,11 @@ function Results({ contest, onClose }) {
       {!rows ? <p className="loading">Cargando…</p> : !rows.length ? <p className="muted">Nadie se unió a este concurso.</p> : <>
         <div className="tbl-wrap" style={{ maxHeight: '55vh' }}>
           <table className="tbl">
-            <thead><tr><th>#</th><th>Estudiante</th><th>Universidad</th><th className="num">Pts</th><th className="num">✓</th><th></th></tr></thead>
+            <thead><tr><th>#</th><th>Estudiante</th><th>Universidad</th><th className="num">Pts</th><th className="num">Correctas</th><th></th></tr></thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r.user_id}>
-                  <td>{r.rank <= 3 ? ['🥇', '🥈', '🥉'][r.rank - 1] : r.rank}</td>
+                  <td>{r.rank <= 3 ? <Medal n={r.rank} size={24} /> : r.rank}</td>
                   <td>{r.nombres} {r.apellidos}</td>
                   <td className="small">{r.universidad}</td>
                   <td className="num">{r.score}</td>

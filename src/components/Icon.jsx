@@ -30,6 +30,17 @@ const P = {
   lock: 'M6 11h12v9a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-9ZM8.5 11V8a3.5 3.5 0 0 1 7 0v3',
   book: 'M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5v-13ZM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5v-13Z',
   skull: 'M12 3a8 8 0 0 0-5 14.2V20a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-2.8A8 8 0 0 0 12 3ZM9 12.5h.01M15 12.5h.01M10 21v-2M14 21v-2',
+  shield: 'M12 3 4.5 6v5.5c0 4.5 3.2 8.2 7.5 9.5 4.3-1.3 7.5-5 7.5-9.5V6L12 3Zm-3 9 2 2 4-4',
+  diamond: 'M7 4h10l4 5-9 11L3 9l4-5ZM3 9h18M12 20 8.5 9 10 4M12 20l3.5-11L14 4',
+  checkCircle: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm-4-9 2.8 2.8L16.5 9',
+  xCircle: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM9 9l6 6M15 9l-6 6',
+  hourglass: 'M7 3h10M7 21h10M8 3v3.5a4 4 0 0 0 1.6 3.2L12 12l2.4-2.3A4 4 0 0 0 16 6.5V3M8 21v-3.5a4 4 0 0 1 1.6-3.2L12 12l2.4 2.3a4 4 0 0 1 1.6 3.2V21',
+  flag: 'M5 21V4M5 4h11l-2 4 2 4H5',
+  cap: 'M2.5 9 12 4.5 21.5 9 12 13.5 2.5 9ZM6.5 11v4.5c1.5 1.5 3.5 2.5 5.5 2.5s4-1 5.5-2.5V11M21.5 9v5',
+  run: 'M14 5.5a1.5 1.5 0 1 0 0-.01M9 20l2.5-5 3 2V21M7 11l3-3 3.5.5 2 3 2.5 1M11.5 15l1.5-6',
+  dice: 'M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1ZM8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01',
+  plus: 'M12 5v14M5 12h14',
+  phone: 'M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM11 18h2',
   qr: 'M4 4h6v6H4V4ZM14 4h6v6h-6V4ZM4 14h6v6H4v-6ZM14 14h2v2h-2zM18 14h2M14 18h2M18 18h2v2'
 };
 
@@ -45,4 +56,9 @@ export default function Icon({ name, size = 22, stroke = 1.8, className = '', st
 export const CAREER_ICON = { med: 'stethoscope', enf: 'syringe', odo: 'tooth', psi: 'brain', psc: 'chat' };
 export function CareerIcon({ code, size = 22 }) {
   return <Icon name={CAREER_ICON[code] || 'heart'} size={size} />;
+}
+
+// Puesto del podio (sin emojis): círculo numerado
+export function Medal({ n, size }) {
+  return <span className={'medal-n m' + n} style={size ? { width: size, height: size, fontSize: size * .45 } : undefined} aria-label={`Puesto ${n}`}>{n}</span>;
 }

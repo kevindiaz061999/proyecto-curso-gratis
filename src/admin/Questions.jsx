@@ -68,7 +68,7 @@ export default function Questions() {
                 </span>
               </div>
               <p>{strip(q.stem).slice(0, 260)}{strip(q.stem).length > 260 ? '…' : ''}</p>
-              <p className="small muted">✔ {strip(q.options[q.answer] || '')}</p>
+              <p className="small muted">Respuesta: {strip(q.options[q.answer] || '')}</p>
             </div>
           ))}
         </div>

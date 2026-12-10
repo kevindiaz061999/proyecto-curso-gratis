@@ -81,7 +81,7 @@ export default function Result() {
           if (filter === 'flag' && !st.flag[x]) return null;
           return (
             <div className="q" key={x}>
-              <div className="qhead"><span><b>Pregunta {i + 1}</b> · {q.component}</span><span style={{ color: good ? 'var(--ok)' : 'var(--bad)', fontWeight: 700 }}>{good ? '✔ Correcta' : ans == null ? 'Sin responder' : '✘ Incorrecta'}</span></div>
+              <div className="qhead"><span><b>Pregunta {i + 1}</b> · {q.component}</span><span style={{ color: good ? 'var(--ok)' : 'var(--bad)', fontWeight: 700 }}>{good ? 'Correcta' : ans == null ? 'Sin responder' : 'Incorrecta'}</span></div>
               <div className="stem" dangerouslySetInnerHTML={{ __html: q.stem }} />
               <div className="opts">
                 {(st.ord[x] || q.options.map((_, k) => k)).map((oi, j) => (

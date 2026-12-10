@@ -45,10 +45,10 @@ export default function Arena() {
       <h2 className="h2">Juegos</h2>
       <div className="games">
         {[
-          ['/arena/diaria', 'calendar', 'Pregunta del día', 'La misma para toda tu carrera. Una oportunidad.', stats?.played_today ? 'Hoy ya jugaste' : '+15 XP', '#c9952b'],
-          ['/arena/relampago', 'zap', 'Reto Relámpago', '10 preguntas contra reloj. Velocidad y rachas.', stats?.best_relampago_score ? `Récord ${stats.best_relampago_score} pts` : 'Hasta 200 XP', '#1c6fd1'],
-          ['/arena/supervivencia', 'heart', 'Muerte Súbita', 'Una sola vida. ¿Cuántas seguidas aguantas?', stats?.best_survival ? `Récord ${stats.best_survival} seguidas` : 'Hasta 200 XP', '#c2413b'],
-          ['/ranking', 'trophy', 'Ranking y Copa', `Top de ${c.name} y Copa de Universidades.`, stats?.rank_week ? `Vas #${stats.rank_week} esta semana` : 'Juega y entra', '#1d7a52']
+          ['/arena/diaria', 'calendar', 'Pregunta del día', 'La misma para toda tu carrera. Una oportunidad.', stats?.played_today ? 'Hoy ya jugaste' : '+15 XP', '#F58220'],
+          ['/arena/relampago', 'zap', 'Reto Relámpago', '10 preguntas contra reloj. Velocidad y rachas.', stats?.best_relampago_score ? `Récord ${stats.best_relampago_score} pts` : 'Hasta 200 XP', '#1A8FD1'],
+          ['/arena/supervivencia', 'heart', 'Muerte Súbita', 'Una sola vida. ¿Cuántas seguidas aguantas?', stats?.best_survival ? `Récord ${stats.best_survival} seguidas` : 'Hasta 200 XP', '#BA1A1A'],
+          ['/ranking', 'trophy', 'Ranking y Copa', `Top de ${c.name} y Copa de Universidades.`, stats?.rank_week ? `Vas #${stats.rank_week} esta semana` : 'Juega y entra', '#003D8F']
         ].map(([to, ic, t, d, tag, col]) => (
           <Link key={to} to={to} className="game" style={{ '--gc': col }}>
             <span className="tile"><Icon name={ic} /></span>

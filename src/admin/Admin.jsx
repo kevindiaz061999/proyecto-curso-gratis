@@ -20,8 +20,8 @@ export default function Admin() {
         <NavLink to="/admin/estudiantes" className={tab}>Estudiantes</NavLink>
         <NavLink to="/admin/preguntas" className={tab}>Preguntas</NavLink>
         <NavLink to="/admin/simulacros" className={tab}>Simulacros</NavLink>
-        <NavLink to="/admin/ferias" className={tab}>🎪 Ferias</NavLink>
-        <NavLink to="/admin/sorteos" className={tab}>🎓 Sorteos</NavLink>
+        <NavLink to="/admin/ferias" className={tab}>Ferias</NavLink>
+        <NavLink to="/admin/sorteos" className={tab}>Sorteos</NavLink>
       </nav>
       <Routes>
         <Route index element={<Dashboard />} />

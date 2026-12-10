@@ -80,7 +80,7 @@ export default function Sorteos() {
     <div className="stack">
       <div className="cols">
         <section className="panel stack" style={{ gap: 12 }}>
-          <h3>🎓 Nuevo sorteo de becas</h3>
+          <h3>Nuevo sorteo de becas</h3>
           <label className="fld"><span>Premio</span><input value={v.title} onChange={(e) => setV({ ...v, title: e.target.value })} /></label>
           <div className="seg">
             <button className={v.source === 'inscritos' ? 'on' : ''} onClick={() => set('source')({ target: { value: 'inscritos' } })}>Inscritos en la app</button>
@@ -106,10 +106,10 @@ export default function Sorteos() {
           <div className={'raffle-box' + (winner ? ' won' : '')}>
             {spin ? <><b>{spin.nombres} {spin.apellidos}</b><span>{spin.universidad}</span></> : <span className="muted">Carga los participantes y sortea</span>}
           </div>
-          <button className="btn gold" disabled={!pool?.length || spinning} onClick={draw}>🎲 Sortear</button>
+          <button className="btn gold" disabled={!pool?.length || spinning} onClick={draw}>Sortear</button>
           {winner && (
             <div className="stack" style={{ gap: 8, textAlign: 'center' }}>
-              <p>🎉 <b>Ganador/a:</b> {winner.nombres} {winner.apellidos} · {careerOf(winner.carrera)?.name} · {winner.semestre}</p>
+              <p><b>Ganador/a:</b> {winner.nombres} {winner.apellidos} · {careerOf(winner.carrera)?.name} · {winner.semestre}</p>
               {winner.whatsapp && <a className="btn sm" target="_blank" rel="noopener" href={`https://wa.me/${waNumber(winner.whatsapp)}?text=${encodeURIComponent(`¡Hola ${winner.nombres.split(' ')[0]}! 🎉 Te saluda MEDUCATORS. Ganaste el sorteo: ${v.title}. Escríbenos para coordinar tu premio.`)}`}>Avisar por WhatsApp</a>}
             </div>
           )}

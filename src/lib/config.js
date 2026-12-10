@@ -11,6 +11,14 @@ export const CAREERS = [
   { code: 'psi', name: 'Psicología', color: '#006192', color2: '#003D8F', icon: '🧠', tag: 'Evaluación, psicopatología, intervención y psicología social' },
   { code: 'psc', name: 'Psicología Clínica', color: '#006192', color2: '#003D8F', icon: '💬', tag: 'Psicodiagnóstico, psicoterapia, salud mental comunitaria' }
 ];
+// Grupos de WhatsApp por carrera (repaso, avisos y simuladores). null = aún no hay grupo
+export const WA_GROUPS = {
+  med: 'https://chat.whatsapp.com/DeYicCESDn2IsK1KhyJUEZ',
+  enf: 'https://chat.whatsapp.com/IXmPn1HQssqILkpmHPOy58',
+  odo: 'https://chat.whatsapp.com/HzF2csHZBDjAeXLeJ5H01d',
+  psi: null,
+  psc: null
+};
 export const careerOf = (code) => CAREERS.find((c) => c.code === code);
 
 export const CACES_FECHAS = ['Mayo 2027', 'Octubre 2027', 'Aún no sé'];

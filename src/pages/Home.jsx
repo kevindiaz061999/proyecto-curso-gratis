@@ -8,6 +8,7 @@ import DailyCard from '../components/DailyCard.jsx';
 import InstallApp from '../components/InstallApp.jsx';
 import Icon, { CareerIcon } from '../components/Icon.jsx';
 import WebinarReminder from '../components/WebinarReminder.jsx';
+import WhatsGroup from '../components/WhatsGroup.jsx';
 
 export default function Home() {
   const { user, profile, loading } = useAuth();
@@ -124,6 +125,7 @@ function Dashboard() {
       </section>
 
       <WebinarReminder />
+      <WhatsGroup career={profile.carrera} />
       <DailyCard />
 
       <section className="card stack" style={{ gap: 14 }}>

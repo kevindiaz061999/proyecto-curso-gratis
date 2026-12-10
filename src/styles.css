@@ -709,3 +709,15 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .rbody { padding: 16px; display: grid; gap: 6px; }
 .rbody h3 { font-size: 1.1rem; }
 .wwhen::first-letter { text-transform: uppercase; }
+
+/* Grupo de WhatsApp de la carrera */
+.wagroup { display: grid; gap: 14px; padding: 18px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+.wag-h { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
+.wag-h > div { display: grid; gap: 2px; }
+.wag-ic { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: rgba(37,211,102,.12); color: #128C4A; }
+@media (prefers-color-scheme: dark) { .wag-ic { color: #4ADE80; } }
+.btn.wa { background: #25D366; color: #06371C; }
+.btn.wa:hover { background: #1EBE5A; }
+.wag-qr { display: grid; justify-items: center; gap: 8px; text-align: center; padding: 14px; border-radius: 12px; background: #fff; }
+.wag-qr img { width: 220px; max-width: 100%; }
+.wag-qr .muted { color: #3F4850; }

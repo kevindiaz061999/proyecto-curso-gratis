@@ -2,6 +2,7 @@ import { useAuth } from '../lib/auth.jsx';
 import { careerOf } from '../lib/config.js';
 import { SimList, CacesDate } from './Career.jsx';
 import { Promo } from '../components/Layout.jsx';
+import WhatsGroup from '../components/WhatsGroup.jsx';
 
 export default function Simulacros() {
   const { profile } = useAuth();
@@ -15,6 +16,7 @@ export default function Simulacros() {
       </header>
       <CacesDate />
       <SimList c={c} showDate={false} />
+      <WhatsGroup career={c.code} />
       <Promo compact />
     </div>
   );

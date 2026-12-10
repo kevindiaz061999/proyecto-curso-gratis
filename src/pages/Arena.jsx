@@ -26,7 +26,7 @@ export default function Arena() {
     <div className="wrap stack-lg">
       <header className="phead">
         <p className="eyebrow">{c.name}</p>
-        <h1>MEDUCATORS Ferias</h1>
+        <h1>Ferias y webinars</h1>
         <p className="muted">Juega, compite con tu universidad y gana premios y becas. Cada juego suma XP para subir de nivel.</p>
       </header>
 

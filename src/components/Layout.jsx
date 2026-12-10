@@ -38,7 +38,7 @@ export function BottomNav() {
   const items = [
     ['/', 'home', 'Inicio'],
     ['/simulacros', 'clipboard', 'Simulacros'],
-    ['/arena', 'target', 'Ferias'],
+    ['/arena', 'target', 'Ferias y webinars'],
     ['/ranking', 'trophy', 'Ranking'],
     ['/perfil', 'user', 'Perfil']
   ];
@@ -46,7 +46,7 @@ export function BottomNav() {
     <nav className="bottomnav" aria-label="Navegación principal">
       {items.map(([to, ic, label]) => (
         <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => (isActive ? 'on' : '')}>
-          <Icon name={ic} size={23} />{label}
+          <Icon name={ic} size={23} /><span className="bn-l">{label}</span>
         </NavLink>
       ))}
     </nav>

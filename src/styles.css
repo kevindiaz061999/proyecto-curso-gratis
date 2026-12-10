@@ -664,3 +664,6 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .update-bar span { flex: 1; }
 .update-bar b { display: block; }
 .update-x { background: none; border: 0; color: rgba(255,255,255,.7); font-size: 1rem; padding: 6px; }
+
+.bottomnav a { align-content: start; }
+.bottomnav .bn-l { text-align: center; line-height: 1.15; max-width: 72px; }

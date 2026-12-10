@@ -51,7 +51,7 @@ function Landing() {
       <section className="rowlist">
         {[['clipboard', 'Simulacros CACES 2027', 'Generales de 100 preguntas y mini simulacros por componente, con justificación en cada respuesta.'],
           ['zap', 'Práctica diaria', 'Pregunta del día, Reto Relámpago y Muerte Súbita. Sube de nivel y mantén tu racha.'],
-          ['users', 'MEDUCATORS Ferias', 'Concursos en vivo en tu universidad, podios y sorteo de becas.']].map(([ic, t, d]) => (
+          ['users', 'Ferias y webinars', 'Concursos en tu universidad, webinars, podios y sorteo de becas.']].map(([ic, t, d]) => (
           <div key={t}><span className="tile sm gold"><Icon name={ic} size={20} /></span><span><b>{t}</b><small>{d}</small></span></div>
         ))}
       </section>
@@ -116,8 +116,8 @@ function Dashboard() {
         </Link>
         <Link to="/arena" className="bigcard alt">
           <span className="bc-ic"><Icon name="target" size={26} /></span>
-          <b>MEDUCATORS Ferias</b>
-          <span>Juegos, concursos en vivo y becas</span>
+          <b>Ferias y webinars</b>
+          <span>Juegos, concursos, webinars y becas</span>
           <span className="bc-go">Jugar <Icon name="chevron" size={16} /></span>
         </Link>
       </section>

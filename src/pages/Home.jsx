@@ -7,6 +7,7 @@ import { Footer, Promo, Loading } from '../components/Layout.jsx';
 import DailyCard from '../components/DailyCard.jsx';
 import InstallApp from '../components/InstallApp.jsx';
 import Icon, { CareerIcon } from '../components/Icon.jsx';
+import WebinarReminder from '../components/WebinarReminder.jsx';
 
 export default function Home() {
   const { user, profile, loading } = useAuth();
@@ -122,6 +123,7 @@ function Dashboard() {
         </Link>
       </section>
 
+      <WebinarReminder />
       <DailyCard />
 
       <section className="card stack" style={{ gap: 14 }}>

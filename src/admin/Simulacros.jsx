@@ -11,12 +11,18 @@ export default function Simulacros() {
   const [rows, setRows] = useState(null);
   const [creating, setCreating] = useState(false);
 
-  const load = () => supabase.from('simulacros').select('id,slug,kind,name,component,time_seconds,hard,question_ids,sort,published').eq('career', career).order('kind').order('sort').then(({ data }) => setRows(data || []));
+  const load = () => supabase.from('simulacros').select('id,slug,kind,name,component,time_seconds,hard,question_ids,sort,published,opens_at').eq('career', career).order('kind').order('sort').then(({ data }) => setRows(data || []));
   useEffect(() => { setRows(null); load(); }, [career]); // eslint-disable-line
 
   async function toggle(s) {
     await supabase.from('simulacros').update({ published: !s.published }).eq('id', s.id);
     load();
+  }
+
+  async function setOpen(s, day) {
+    const opens_at = day ? new Date(`${day}T00:00:00-05:00`).toISOString() : null;
+    setRows((r) => r.map((x) => (x.id === s.id ? { ...x, opens_at } : x)));
+    await supabase.from('simulacros').update({ opens_at }).eq('id', s.id);
   }
 
   return (
@@ -25,11 +31,11 @@ export default function Simulacros() {
         <select className="inp" style={{ maxWidth: 260 }} value={career} onChange={(e) => setCareer(e.target.value)}>{CAREERS.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}</select>
         <button className="btn sm" onClick={() => setCreating(true)}>+ Crear simulacro</button>
       </div>
-      <p className="muted small">Los simulacros publicados aparecen en la carrera. Crear uno arma un examen al azar con las preguntas <b>publicadas</b> del banco.</p>
+      <p className="muted small">Los simulacros publicados aparecen en la carrera. Con <b>Apertura</b> eliges desde qué día se puede rendir (vacío = disponible ya). Crear uno arma un examen al azar con las preguntas <b>publicadas</b> del banco.</p>
       {!rows ? <p className="loading">Cargando…</p> : !rows.length ? <p className="muted">Esta carrera todavía no tiene simulacros. Publica preguntas en “Preguntas” y luego crea uno aquí.</p> : (
         <div className="tbl-wrap">
           <table className="tbl">
-            <thead><tr><th>Tipo</th><th>Nombre</th><th>Componente</th><th className="num">Preguntas</th><th className="num">Min</th><th>Estado</th><th></th></tr></thead>
+            <thead><tr><th>Tipo</th><th>Nombre</th><th>Componente</th><th className="num">Preguntas</th><th className="num">Min</th><th>Apertura</th><th>Estado</th><th></th></tr></thead>
             <tbody>
               {rows.map((s) => (
                 <tr key={s.id}>
@@ -38,6 +44,7 @@ export default function Simulacros() {
                   <td>{s.component || '—'}</td>
                   <td className="num">{s.question_ids.length}</td>
                   <td className="num">{Math.round(s.time_seconds / 60)}</td>
+                  <td><input type="date" className="inp sm" value={s.opens_at ? new Date(s.opens_at).toLocaleDateString('en-CA', { timeZone: 'America/Guayaquil' }) : ''} onChange={(e) => setOpen(s, e.target.value)} title="Vacío = disponible ya" /></td>
                   <td>{s.published ? <span className="pill ok">Publicado</span> : <span className="pill gold">Oculto</span>}</td>
                   <td><button className="linkbtn" onClick={() => toggle(s)}>{s.published ? 'Ocultar' : 'Publicar'}</button></td>
                 </tr>

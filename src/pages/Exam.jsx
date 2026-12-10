@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { supabase } from '../lib/supabase.js';
 import { useAuth } from '../lib/auth.jsx';
 import { careerOf } from '../lib/config.js';
-import { fmtTime, grade, shuffle } from '../lib/util.js';
+import { fmtTime, grade, shuffle, fmtOpen, isLocked } from '../lib/util.js';
 import { Loading, Modal, Footer } from '../components/Layout.jsx';
 
 const LS = (id) => 'meducators:attempt:' + id;
@@ -28,7 +28,7 @@ export async function finishAttempt(attempt, state, questions) {
 
 export default function Exam() {
   const { slug } = useParams();
-  const { user } = useAuth();
+  const { user, isStaff } = useAuth();
   const nav = useNavigate();
   const [sim, setSim] = useState(null);
   const [qs, setQs] = useState(null);
@@ -82,6 +82,16 @@ export default function Exam() {
   if (phase === 'loading') return <Loading text="Preparando tu simulacro…" />;
   if (phase === 'error') return <div className="wrap stack"><p>{err}</p><Link className="btn" style={{ justifySelf: 'start' }} to="/">Volver al inicio</Link></div>;
   const c = careerOf(sim.career);
+  if (isLocked(sim) && !isStaff && !attempt) {
+    return (
+      <div className="wrap stack">
+        <Link className="back" to="/simulacros">← Volver</Link>
+        <p className="eyebrow">{c?.name}</p>
+        <h1 className="title">{sim.name}</h1>
+        <div className="soon"><span className="pill gold">Próximamente</span><h2 className="h2">Se habilita el {fmtOpen(sim.opens_at)}</h2><p className="muted">Mientras tanto, practica con el simulacro disponible y los mini simulacros por componente.</p></div>
+      </div>
+    );
+  }
   if (phase === 'intro') {
     return (
       <div className="wrap stack">

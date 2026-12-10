@@ -21,6 +21,7 @@ import Host from './pages/Host.jsx';
 import Poster from './pages/Poster.jsx';
 import Admin from './admin/Admin.jsx';
 import UpdatePrompt from './components/UpdatePrompt.jsx';
+import Webinars from './pages/Webinars.jsx';
 
 // Exige sesión y perfil completo; si no, manda a entrar o a completar datos
 export function RequireUser({ children }) {
@@ -90,6 +91,7 @@ export default function App() {
         <Route path="/arena/diaria" element={<RequireUser><Daily /></RequireUser>} />
         <Route path="/arena/relampago" element={<RequireUser><QuizGame mode="relampago" /></RequireUser>} />
         <Route path="/arena/supervivencia" element={<RequireUser><QuizGame mode="supervivencia" /></RequireUser>} />
+        <Route path="/webinars" element={<RequireUser><Webinars /></RequireUser>} />
         <Route path="/ranking" element={<RequireUser><Ranking /></RequireUser>} />
         <Route path="/jugar" element={<RequireUser><Play /></RequireUser>} />
         <Route path="/jugar/:id" element={<RequireUser><Play /></RequireUser>} />

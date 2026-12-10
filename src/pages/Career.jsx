@@ -3,7 +3,7 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { supabase } from '../lib/supabase.js';
 import { useAuth, profileComplete } from '../lib/auth.jsx';
 import { careerOf, CACES_FECHAS, CACES_MES, waLink } from '../lib/config.js';
-import { monthsUntil } from '../lib/util.js';
+import { monthsUntil, fmtOpen, isLocked } from '../lib/util.js';
 import { Footer, Promo, Proof } from '../components/Layout.jsx';
 import Icon from '../components/Icon.jsx';
 
@@ -66,7 +66,7 @@ export function SimList({ c, showDate = true }) {
 
   useEffect(() => {
     setSims(null);
-    supabase.from('simulacros').select('id,slug,kind,name,component,time_seconds,hard,question_ids,sort').eq('career', c.code).in('kind', ['general', 'mini']).eq('published', true).order('sort')
+    supabase.from('simulacros').select('id,slug,kind,name,component,time_seconds,hard,question_ids,sort,opens_at').eq('career', c.code).in('kind', ['general', 'mini']).eq('published', true).order('sort')
       .then(({ data, error }) => { if (error) setErr('No se pudieron cargar los simulacros. Revisa tu conexión.'); setSims(data || []); });
   }, [c.code]);
 
@@ -116,9 +116,16 @@ export function SimList({ c, showDate = true }) {
           <div className="list">
             {gen.map((s) => {
               const st = stats[s.id];
+              if (isLocked(s)) return (
+                <div key={s.id} className="item locked" aria-disabled="true">
+                  <h3>{s.name} <span className="pill open-date"><Icon name="lock" size={13} /> Se habilita el {fmtOpen(s.opens_at)}</span></h3>
+                  <span className="meta">{s.question_ids.length} preguntas · {Math.round(s.time_seconds / 60)} min · {s.hard ? 'Alta complejidad' : 'Complejidad media'}</span>
+                  <span className="go muted">Muy pronto</span>
+                </div>
+              );
               return (
                 <Link key={s.id} className="item" to={`/simulacro/${s.slug}`}>
-                  <h3>{s.name} {s.hard ? <span className="pill hard">Alta complejidad</span> : <span className="pill">Complejidad media</span>}</h3>
+                  <h3>{s.name} {s.hard ? <span className="pill hard">Alta complejidad</span> : <span className="pill">Complejidad media</span>} {s.opens_at && <span className="pill ok">Habilitado</span>}{!s.opens_at && s.kind === 'general' && <span className="pill ok">Ya disponible</span>}</h3>
                   <span className="meta">{s.question_ids.length} preguntas · {Math.round(s.time_seconds / 60)} min{st?.best != null && <> · <span className="best">Mejor nota: {st.best.toFixed(2)}/10</span></>}</span>
                   <span className="go">{st?.open ? 'Continuar →' : 'Empezar →'}</span>
                 </Link>

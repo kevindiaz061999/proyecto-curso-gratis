@@ -6,6 +6,7 @@ import { careerOf, waLink } from '../lib/config.js';
 import { useStats, BADGES } from '../lib/game.js';
 import { fmtDate } from '../lib/util.js';
 import Icon from '../components/Icon.jsx';
+import WebinarReminder from '../components/WebinarReminder.jsx';
 
 export default function Arena() {
   const { user, profile } = useAuth();
@@ -27,7 +28,7 @@ export default function Arena() {
       <header className="phead">
         <p className="eyebrow">{c.name}</p>
         <h1>Ferias y webinars</h1>
-        <p className="muted">Juega, compite con tu universidad y gana premios y becas. Cada juego suma XP para subir de nivel.</p>
+        <p className="muted">Juega, compite con tu universidad, aprende en webinars gratuitos y gana premios y becas. Cada juego suma XP.</p>
       </header>
 
       <form className="join" onSubmit={(e) => { e.preventDefault(); if (code.trim()) nav('/jugar?code=' + code.trim().toUpperCase()); }}>
@@ -40,6 +41,12 @@ export default function Arena() {
           <button className="btn gold" disabled={code.length < 4}>Entrar</button>
         </div>
       </form>
+      <WebinarReminder />
+      <Link to="/webinars" className="wpromo">
+        <span className="tile"><Icon name="calendar" /></span>
+        <span className="wp-t"><b>Webinars gratuitos</b><span className="small muted">Calendario de clases en vivo, avisos y clases grabadas.</span></span>
+        <Icon name="chevron" size={18} />
+      </Link>
       {live && <Link className="notice live" to={`/jugar/${live.contests.id}`}><span className="dot" /><span><b>Tienes un concurso en curso:</b> {live.contests.title}. Toca para volver.</span><Icon name="chevron" size={16} /></Link>}
 
       <h2 className="h2">Juegos</h2>

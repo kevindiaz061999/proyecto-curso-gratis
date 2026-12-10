@@ -62,3 +62,7 @@ export function monthsUntil(date) {
   const days = Math.ceil((date - now) / 86400000);
   return days;
 }
+
+// Fecha de apertura: “29 de diciembre” (zona Ecuador)
+export const fmtOpen = (d) => new Date(d).toLocaleDateString('es-EC', { day: 'numeric', month: 'long', timeZone: 'America/Guayaquil' });
+export const isLocked = (s) => Boolean(s?.opens_at && new Date(s.opens_at) > new Date());

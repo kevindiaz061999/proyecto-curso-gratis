@@ -98,7 +98,7 @@ export function Proof() {
   return (
     <div className="proof">
       <span className="big">Top 5 %</span>
-      <span>Unos 20 estudiantes MEDUCATORS quedaron en el <b>top 5 % de mejores notas</b> del CACES de mayo 2026. El próximo puedes ser tú.</span>
+      <span>Más de 162 estudiantes MEDUCATORS han quedado en el <b>top 5 % de mejores notas</b> del CACES hasta octubre 2026. El próximo puedes ser tú.</span>
     </div>
   );
 }

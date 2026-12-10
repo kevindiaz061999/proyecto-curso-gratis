@@ -31,7 +31,7 @@ function Landing() {
         )}
         <div className="hero-proof">
           <b>Top 5 %</b>
-          <span>Unos 20 estudiantes MEDUCATORS quedaron en el top 5 % de mejores notas del CACES de mayo 2026.</span>
+          <span>Más de 162 estudiantes MEDUCATORS han quedado en el top 5 % de mejores notas del CACES hasta octubre 2026.</span>
         </div>
       </section>
 

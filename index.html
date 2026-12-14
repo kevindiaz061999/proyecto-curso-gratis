@@ -14,25 +14,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
-  <style>#nl-badge-frame, [id^="nl-badge"] { display: none !important; visibility: hidden !important; pointer-events: none !important; }</style>
 </head>
 <body>
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
-  <script>
-    // Oculta la insignia flotante "Powered by Netlify" que tapa el menú inferior
-    (function () {
-      function hide() {
-        var root = document.getElementById('root');
-        document.querySelectorAll('#nl-badge-frame, [id^="nl-badge"], iframe[title*="Netlify" i], body > *:not(script):not(#root), [id*="netlify-badge"], netlify-badge, [class*="netlify-badge"]').forEach(function (el) {
-          if (el === root || (root && root.contains(el))) return;
-          var t = (el.textContent || '') + (el.shadowRoot ? el.shadowRoot.textContent : '');
-          if (/^nl-badge/.test(el.id) || /netlify/i.test(t) || /netlify/i.test(el.tagName + ' ' + el.id + ' ' + el.className + ' ' + (el.title || '') + ' ' + (el.src || ''))) el.style.setProperty('display', 'none', 'important');
-        });
-      }
-      new MutationObserver(hide).observe(document.documentElement, { childList: true, subtree: true });
-      window.addEventListener('load', hide);
-    })();
-  </script>
 </body>
 </html>
